@@ -2,6 +2,73 @@
 
 RLVE-style adaptive bug generation for SWE-smith that automatically scales difficulty based on agent performance.
 
+---
+
+## 🚀 Quick Start
+
+### Run with Mock Agent (Testing/Demo)
+
+```bash
+# Run adaptive loop with mock agent (70% solve rate)
+python -m swesmith.train.adaptive_test_advancement \
+    --repo theskumar__python-dotenv.2b8635b7 \
+    --bugs_per_level 5 \
+    --threshold 0.6 \
+    --max_level 3 \
+    --mock_solve_rate 0.7
+```
+
+### Run with Real SWE-agent
+
+```bash
+# Set your API key
+export OPENROUTER_API_KEY="your-key-here"
+
+# Run adaptive loop with real SWE-agent
+python -m swesmith.train.adaptive_agent_integrated \
+    --repo theskumar__python-dotenv.2b8635b7 \
+    --bugs_per_level 5 \
+    --threshold 0.6 \
+    --max_level 3 \
+    --model openrouter/qwen/qwen3-coder-plus
+```
+
+### Generate Bugs Only (No Agent)
+
+```bash
+# Generate 10 non-overlapping bugs at level 0
+python -m swesmith.bug_gen.procedural_adaptive.generate \
+    theskumar__python-dotenv.2b8635b7 \
+    --max_bugs 10 \
+    --difficulty_level 0 \
+    --non_overlapping
+
+# Collect patches into JSON
+python -m swesmith.bug_gen.collect_patches \
+    theskumar__python-dotenv.2b8635b7 \
+    --filter_prefix adaptive_d0
+
+# Validate bugs
+python -m swesmith.harness.valid \
+    logs/bug_gen/theskumar__python-dotenv.2b8635b7_adaptive_d0_patches.json \
+    -w 4 --redo_existing
+```
+
+### View Generated Output
+
+```bash
+# Individual bugs
+ls logs/bug_gen/theskumar__python-dotenv.2b8635b7/
+
+# Combined bugs
+ls logs/bug_gen/theskumar__python-dotenv.2b8635b7/combine_module/
+
+# Validation results
+ls logs/run_validation/theskumar__python-dotenv.2b8635b7/
+```
+
+---
+
 ## Purpose
 
 **The primary goal is to generate a curriculum** of progressively harder bugs that adapts to an agent's learning progress. This curriculum can be used for:
@@ -25,7 +92,7 @@ This implementation follows the **RLVE (Reinforcement Learning in Virtual Enviro
 ### Key Features
 
 - **RLVE-style Parameter Controller**: Follows the RLVE Gym pattern with simple `update()` and `get_parameter_list()` methods
-- **Automatic Difficulty Scaling**: Uses linear scaling for discrete parameters (mutations) and exponential scaling for continuous parameters (complexity)
+- **Automatic Difficulty Scaling**: Uses linear scaling for mutations and configurable formulas for patch combination
 - **Rule-based Combination**: Automatically combines patches based on difficulty level (`num_mutations + 1`)
 - **All Modifiers Available**: Every level can use all available modifiers, randomly selected based on number of bugs requested
 
@@ -33,7 +100,7 @@ This implementation follows the **RLVE (Reinforcement Learning in Virtual Enviro
 
 ### Parameter Controller
 
-The `SWESmithParameterController` manages three scaling parameters:
+The `SWESmithParameterController` manages two scaling parameters:
 
 1. **`num_mutations`**: Number of mutations to apply (linear scaling, capped at 5)
    - Level 0: 1 mutation
@@ -42,21 +109,7 @@ The `SWESmithParameterController` manages three scaling parameters:
    - Level 3: 4 mutations
    - Level 4+: 5 mutations (capped)
 
-2. **`min_complexity`**: Minimum code complexity (exponential scaling)
-   - Level 0: 3 lines
-   - Level 1: 4 lines (int(3 * 1.1 + 1))
-   - Level 2: 5 lines (int(4 * 1.1 + 1))
-   - Level 3: 6 lines (int(5 * 1.1 + 1))
-   - And so on...
-
-3. **`max_complexity`**: Maximum code complexity (exponential scaling, faster)
-   - Level 0: 15 lines
-   - Level 1: 18 lines (int(15 * 1.1 + 2))
-   - Level 2: 21 lines (int(18 * 1.1 + 2))
-   - Level 3: 25 lines (int(21 * 1.1 + 2))
-   - And so on...
-
-4. **`num_patches_to_combine`**: Number of patches to combine (configurable formula)
+2. **`num_patches_to_combine`**: Number of patches to combine (configurable formula)
    - Default: `num_mutations + 1` (linear)
    - Can be customized using `patch_combination_formula` parameter
    - See "Patch Combination Formulas" section below for options
@@ -69,9 +122,8 @@ The controller uses RLVE-style scaling equations:
 # Linear scaling (for discrete bounded params)
 num_mutations = min(num_mutations + 1, 5)
 
-# Exponential scaling (for continuous params)
-min_complexity = int(min_complexity * 1.1 + 1)
-max_complexity = int(max_complexity * 1.1 + 2)
+# Patch combination (configurable formula)
+num_patches_to_combine = num_mutations + 1  # default linear
 ```
 
 ### Patch Combination Formulas
@@ -134,12 +186,6 @@ controller = SWESmithParameterController(patch_combination_formula="exponential"
    - Level 2: 4 patches
    - Level 3: 5 patches
    - Level 4: 6 patches
-
-8. **`complexity_based`**: `num_patches = int((min_complexity + max_complexity) / 6)`
-   - Scales with code complexity instead of mutations
-   - Level 0: 3 patches (complexity 3-15 → avg 9)
-   - Level 1: 3 patches (complexity 4-18 → avg 11)
-   - Level 2: 4 patches (complexity 5-21 → avg 13)
 
 **Testing Formulas:**
 
@@ -407,7 +453,6 @@ python -m swesmith.train.adaptive_agent_integrated \
 - `logarithmic`: Logarithmic scaling
 - `stepwise`: Stepwise function
 - `sqrt`: Square root scaling
-- `complexity_based`: Based on code complexity
 
 **Full command with all options**:
 
@@ -671,9 +716,7 @@ The `SWESmithParameterController` uses these scaling equations (can be modified 
 | Parameter | Scaling Type | Formula | Impact |
 |-----------|--------------|---------|--------|
 | `num_mutations` | Linear | `min(N + 1, 5)` | Controls number of mutations per bug |
-| `min_complexity` | Exponential | `int(N * 1.1 + 1)` | Minimum code complexity (lines) |
-| `max_complexity` | Exponential | `int(N * 1.1 + 2)` | Maximum code complexity (lines) |
-| `num_patches_to_combine` | Derived | `num_mutations + 1` | Number of patches to combine |
+| `num_patches_to_combine` | Configurable | `num_mutations + 1` (default) | Number of patches to combine |
 
 **To customize scaling**: Edit `swesmith/bug_gen/procedural_adaptive/parameter_controller.py`
 
