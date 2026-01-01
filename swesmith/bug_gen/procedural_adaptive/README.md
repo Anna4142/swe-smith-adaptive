@@ -115,7 +115,8 @@ This is the **primary difficulty lever**:
 | 1     | 3 patches                 | Medium     |
 | 2     | 4 patches                 | Hard       |
 | 3     | 5 patches                 | Very Hard  |
-| 4+    | 6 patches (capped)        | Expert     |
+| 4     | 6 patches                 | Expert     |
+| 5+    | 7+ patches (NO CAP)       | Extreme    |
 
 ### Scaling Formula
 
@@ -137,56 +138,26 @@ controller = SWESmithParameterController(patch_combination_formula="exponential"
 
 **Available Formulas:**
 
-1. **`linear`** (default): `num_patches = num_mutations + 1`
-   - Level 0: 2 patches
-   - Level 1: 3 patches
-   - Level 2: 4 patches
-   - Level 3: 5 patches
-   - Level 4+: 6 patches (capped)
+All formulas have **NO CAP** - difficulty scales indefinitely:
+
+1. **`linear`** (default): `num_patches = level + 2`
+   - Level 0: 2 patches → Level 5: 7 patches → Level 10: 12 patches...
 
 2. **`exponential`**: `num_patches = int(2 * (1.5 ** level))`
-   - Level 0: 2 patches
-   - Level 1: 3 patches
-   - Level 2: 4 patches
-   - Level 3: 6 patches
-   - Level 4: 9 patches
-   - Level 5: 13 patches
+   - Level 0: 2 patches → Level 5: 15 patches → Level 10: 115 patches...
 
-3. **`exponential_capped`**: `num_patches = min(int(2 * (1.4 ** level)), 8)`
-   - Level 0: 2 patches
-   - Level 1: 2 patches
-   - Level 2: 3 patches
-   - Level 3: 5 patches
-   - Level 4: 7 patches
-   - Level 5+: 8 patches (capped)
+3. **`polynomial`**: `num_patches = int(2 + level * 0.5 + (level ** 1.2))`
+   - Level 0: 2 patches → Level 5: 11 patches → Level 10: 24 patches...
 
-4. **`polynomial`**: `num_patches = int(2 + level * 0.5 + (level ** 1.2))`
-   - Level 0: 2 patches
-   - Level 1: 3 patches
-   - Level 2: 5 patches
-   - Level 3: 7 patches
-   - Level 4: 10 patches
-
-5. **`logarithmic`**: `num_patches = int(2 + log(1 + level * 2))`
-   - Level 0: 2 patches
-   - Level 1: 3 patches
-   - Level 2: 3 patches
-   - Level 3: 4 patches
-   - Level 4: 4 patches
+4. **`logarithmic`**: `num_patches = int(2 + log(1 + level * 2))`
+   - Level 0: 2 patches → Level 5: 4 patches → Level 10: 5 patches...
    - Slower growth, good for gradual progression
 
-6. **`stepwise`**: Stepwise function
-   - Level 0: 2 patches
-   - Level 1: 3 patches
-   - Level 2: 4 patches
-   - Level 3+: 5 patches (capped)
+5. **`stepwise`**: `num_patches = level + 2` (same as linear)
+   - Level 0: 2 patches → Level 5: 7 patches...
 
-7. **`sqrt`**: `num_patches = int(2 + sqrt(level) * 2)`
-   - Level 0: 2 patches
-   - Level 1: 4 patches
-   - Level 2: 4 patches
-   - Level 3: 5 patches
-   - Level 4: 6 patches
+6. **`sqrt`**: `num_patches = int(2 + sqrt(level) * 2)`
+   - Level 0: 2 patches → Level 5: 6 patches → Level 10: 8 patches...
 
 **Testing Formulas:**
 
@@ -446,13 +417,12 @@ python -m swesmith.train.adaptive_agent_integrated \
     --openrouter_api_key your-api-key-here
 ```
 
-**Available patch combination formulas**:
-- `linear` (default): Linear scaling of patches to combine
-- `exponential`: Exponential growth of patches
-- `exponential_capped`: Exponential with cap at 8 patches
-- `polynomial`: Polynomial scaling
-- `logarithmic`: Logarithmic scaling
-- `stepwise`: Stepwise function
+**Available patch combination formulas** (all NO CAP):
+- `linear` (default): Linear scaling (level + 2)
+- `exponential`: Exponential growth (fast scaling)
+- `polynomial`: Polynomial scaling (moderate)
+- `logarithmic`: Logarithmic scaling (slow)
+- `stepwise`: Same as linear
 - `sqrt`: Square root scaling
 
 **Full command with all options**:

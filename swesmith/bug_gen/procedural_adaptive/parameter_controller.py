@@ -5,16 +5,15 @@ Follows the RLVE Gym parameter controller pattern:
 - Simple update() method that applies scaling equations
 - get_parameter_list() returns list of parameter dicts
 
-Implements the difficulty scaling equations from RLVE paper:
-- Linear: N = N + 1 (for discrete bounded params like num_mutations)
+The main parameter is `num_patches_to_combine` - the number of non-overlapping
+patches to combine into a single bug. More patches = harder bug.
 
-Supports multiple patch combination formulas:
-- "linear": num_patches = num_mutations + 1
+Supports multiple patch combination formulas (NO CAP - unlimited scaling):
+- "linear": num_patches = level + 2 (default)
 - "exponential": num_patches = int(2 * (1.5 ** level))
-- "exponential_capped": num_patches = min(int(2 * (1.4 ** level)), 8)
 - "polynomial": num_patches = int(2 + level * 0.5 + (level ** 1.2))
 - "logarithmic": num_patches = int(2 + log(1 + level * 2))
-- "stepwise": stepwise function (2, 3, 4, 5+)
+- "stepwise": stepwise function (2, 3, 4, 5, 6, ...)
 - "sqrt": num_patches = int(2 + sqrt(level) * 2)
 """
 
@@ -46,12 +45,11 @@ class SWESmithParameterController:
         Initialize the parameter controller.
         
         Args:
-            patch_combination_formula: Formula to use for combining patches.
-                Options: "linear", "exponential", "exponential_capped", "polynomial",
-                "logarithmic", "stepwise", "sqrt"
+            patch_combination_formula: Formula to use for combining patches (NO CAP).
+                Options: "linear", "exponential", "polynomial", "logarithmic", 
+                "stepwise", "sqrt"
         """
         # SCALING PARAMETERS (change with update)
-        self.num_mutations = 1
         self.current_level = 0
         self.patch_combination_formula = patch_combination_formula
     
@@ -59,13 +57,9 @@ class SWESmithParameterController:
         """
         Advance difficulty level. Called when agent solve rate exceeds threshold.
         
-        Applies RLVE-style scaling equations (same as RLVE Gym):
-        - num_mutations: min(N + 1, 5)  [LINEAR, capped]
+        Simply increments the level - num_patches_to_combine scales automatically
+        based on the formula (NO CAP).
         """
-        # Increase num_mutations: LINEAR (+1), capped at 5
-        self.num_mutations = min(self.num_mutations + 1, 5)
-        
-        # Track current level
         self.current_level += 1
     
     def get_parameter_list(self) -> List[Dict]:
@@ -73,55 +67,51 @@ class SWESmithParameterController:
         Returns the full list of parameter dicts this controller manages.
         
         Returns list of dicts with current parameter values.
+        The main parameter is num_patches_to_combine (NO CAP).
         """
         return [{
-            "num_mutations": self.num_mutations,
             "num_patches_to_combine": self.get_num_patches_to_combine(),
+            "level": self.current_level,
         }]
     
     def get_num_patches_to_combine(self) -> int:
         """
-        Get number of patches to combine based on parameter controller and formula.
+        Get number of patches to combine based on current level and formula.
+        
+        This is the MAIN difficulty parameter - NO CAP on any formula.
+        More patches = harder bug (agent must fix multiple independent issues).
         
         Supports multiple RLVE formulas:
-        - "linear": num_patches = num_mutations + 1 (default)
+        - "linear": num_patches = level + 2 (default)
         - "exponential": num_patches = int(2 * (1.5 ** level))
-        - "exponential_capped": num_patches = min(int(2 * (1.4 ** level)), 8)
         - "polynomial": num_patches = int(2 + level * 0.5 + (level ** 1.2))
         - "logarithmic": num_patches = int(2 + log(1 + level * 2))
-        - "stepwise": stepwise function (2, 3, 4, 5+)
+        - "stepwise": num_patches = level + 2
         - "sqrt": num_patches = int(2 + sqrt(level) * 2)
         """
         level = self.current_level
         
         if self.patch_combination_formula == "linear":
-            return self.num_mutations + 1
+            # Linear: 2, 3, 4, 5, 6, 7, ... (NO CAP)
+            return level + 2
         elif self.patch_combination_formula == "exponential":
-            return int(2 * (1.5 ** level))
-        elif self.patch_combination_formula == "exponential_capped":
-            return min(int(2 * (1.4 ** level)), 8)
+            # Exponential: 2, 3, 4, 6, 10, 15, ... (NO CAP)
+            return max(2, int(2 * (1.5 ** level)))
         elif self.patch_combination_formula == "polynomial":
-            return int(2 + level * 0.5 + (level ** 1.2))
+            # Polynomial: 2, 3, 5, 7, 10, ... (NO CAP)
+            return max(2, int(2 + level * 0.5 + (level ** 1.2)))
         elif self.patch_combination_formula == "logarithmic":
-            return int(2 + math.log(1 + level * 2))
+            # Logarithmic: 2, 3, 3, 4, 4, 4, ... (slow growth, NO CAP)
+            return max(2, int(2 + math.log(1 + level * 2)))
         elif self.patch_combination_formula == "stepwise":
-            if level == 0:
-                return 2
-            elif level == 1:
-                return 3
-            elif level == 2:
-                return 4
-            else:
-                return 5
+            # Stepwise: same as linear (NO CAP)
+            return level + 2
         elif self.patch_combination_formula == "sqrt":
-            return int(2 + math.sqrt(level) * 2)
-        elif self.patch_combination_formula == "complexity_based":
-            # Complexity based formula removed (no longer using complexity)
-            # Fallback to linear
-            return self.num_mutations + 1
+            # Square root: 2, 4, 4, 5, 6, 6, ... (NO CAP)
+            return max(2, int(2 + math.sqrt(level) * 2))
         else:
-            # Default to linear
-            return self.num_mutations + 1
+            # Default to linear (NO CAP)
+            return level + 2
     
     def get_num_bugs_to_generate(self, base_count: int) -> int:
         """
@@ -129,56 +119,29 @@ class SWESmithParameterController:
         
         Scales the base_count (starting number) according to the formula.
         This ensures more bugs are generated at higher levels to satisfy
-        combination requirements.
+        combination requirements (NO CAP).
         
         Args:
             base_count: Starting number of bugs (e.g., bugs_per_level at Level 0)
         
         Returns:
             Number of bugs to generate at current level
-        
-        Examples:
-            base_count=3, formula="linear", level=0 → 3
-            base_count=3, formula="linear", level=1 → 4 (3 + 1)
-            base_count=3, formula="linear", level=2 → 5 (3 + 2)
-            base_count=3, formula="exponential", level=2 → 6 (int(3 * 1.5^2))
         """
         level = self.current_level
         
         if self.patch_combination_formula == "linear":
-            # Linear: base + level
             return base_count + level
         elif self.patch_combination_formula == "exponential":
-            # Exponential: base * (1.5 ^ level)
-            return int(base_count * (1.5 ** level))
-        elif self.patch_combination_formula == "exponential_capped":
-            # Exponential capped: base * (1.4 ^ level), capped at base * 5
-            return min(int(base_count * (1.4 ** level)), base_count * 5)
+            return max(base_count, int(base_count * (1.5 ** level)))
         elif self.patch_combination_formula == "polynomial":
-            # Polynomial: base + level * 0.5 + level^1.2
-            return int(base_count + level * 0.5 + (level ** 1.2))
+            return max(base_count, int(base_count + level * 0.5 + (level ** 1.2)))
         elif self.patch_combination_formula == "logarithmic":
-            # Logarithmic: base + log(1 + level * 2)
-            return int(base_count + math.log(1 + level * 2))
+            return max(base_count, int(base_count + math.log(1 + level * 2)))
         elif self.patch_combination_formula == "stepwise":
-            # Stepwise: base, base+1, base+2, base+3+
-            if level == 0:
-                return base_count
-            elif level == 1:
-                return base_count + 1
-            elif level == 2:
-                return base_count + 2
-            else:
-                return base_count + 3
-        elif self.patch_combination_formula == "sqrt":
-            # Square root: base + sqrt(level) * 2
-            return int(base_count + math.sqrt(level) * 2)
-        elif self.patch_combination_formula == "complexity_based":
-            # Complexity based formula removed (no longer using complexity)
-            # Fallback to linear
             return base_count + level
+        elif self.patch_combination_formula == "sqrt":
+            return max(base_count, int(base_count + math.sqrt(level) * 2))
         else:
-            # Default to linear
             return base_count + level
     
     def get_snapshot(self) -> Dict:
@@ -196,6 +159,8 @@ class SWESmithParameterController:
         params = self.get_parameter_list()[0]
         return (
             f"SWESmithParameterController("
-            f"mutations={params['num_mutations']})"
+            f"level={self.current_level}, "
+            f"patches_to_combine={params['num_patches_to_combine']}, "
+            f"formula={self.patch_combination_formula})"
         )
 
