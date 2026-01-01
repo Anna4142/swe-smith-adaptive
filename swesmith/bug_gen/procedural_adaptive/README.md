@@ -82,7 +82,7 @@ The adaptive procedural method generates bugs with **automatically scaling diffi
 ### Research Background
 
 This implementation follows the **RLVE (Reinforcement Learning in Virtual Environments)** framework:
-- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2402.03300)
+- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2511.07317)
 - **RLVE Gym**: Pattern for parameter controllers with `update()` and `get_parameter_list()` methods
 
 ### Key Features
@@ -1134,8 +1134,8 @@ pytest tests/bug_gen/procedural_adaptive/ --cov=swesmith.bug_gen.procedural_adap
 
 ### Research Papers
 
-- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2402.03300)
-- **SWE-smith Paper**: [SWE-smith: Scaling Data for Software Engineering Agents](https://arxiv.org/abs/...) (if available)
+- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2511.07317)
+- **SWE-smith Paper**: [SWE-smith: Scaling Data for Software Engineering Agents](https://arxiv.org/abs/2504.21798)
 
 ### Documentation
 
