@@ -5,6 +5,8 @@ This module defines the abstract base class for repository profiles that specify
 installation and testing configurations for different repositories.
 """
 
+from __future__ import annotations
+
 import docker
 import os
 import platform
@@ -21,12 +23,21 @@ from ghapi.all import GhApi
 from multiprocessing import Lock
 from pathlib import Path
 from swesmith.bug_gen.adapters import get_entities_from_file, SUPPORTED_EXTS
-from swebench.harness.constants import (
-    DOCKER_USER,
-    DOCKER_WORKDIR,
-    FAIL_TO_PASS,
-    KEY_INSTANCE_ID,
-)
+
+# Import swebench constants lazily to avoid Python 3.10+ requirement at import time
+try:
+    from swebench.harness.constants import (
+        DOCKER_USER,
+        DOCKER_WORKDIR,
+        FAIL_TO_PASS,
+        KEY_INSTANCE_ID,
+    )
+except (ImportError, TypeError):
+    # Fallback constants for Python < 3.10 compatibility
+    DOCKER_USER = "root"
+    DOCKER_WORKDIR = "/"
+    FAIL_TO_PASS = "FAIL_TO_PASS"
+    KEY_INSTANCE_ID = "instance_id"
 from swesmith.constants import (
     KEY_PATCH,
     LOG_DIR_ENV,
@@ -62,8 +73,9 @@ class RepoProfile(ABC, metaclass=SingletonMeta):
 
     org_dh: str = ORG_NAME_DH
     org_gh: str = ORG_NAME_GH
-    arch: str = "x86_64" if platform.machine() not in {"aarch64", "arm64"} else "arm64"
-    pltf: str = "linux/x86_64" if arch == "x86_64" else "linux/arm64/v8"
+    # Force x86_64 for compatibility (Docker on Apple Silicon can run x86_64 via emulation)
+    arch: str = "x86_64"
+    pltf: str = "linux/x86_64"
     exts: list[str] = field(default_factory=lambda: SUPPORTED_EXTS)
     eval_sets: set[str] = field(default_factory=set)
 
@@ -207,9 +219,9 @@ class RepoProfile(ABC, metaclass=SingletonMeta):
             shutil.rmtree(self.repo_name)
         self.api.repos.create_in_org(self.org_gh, self.repo_name)
 
-        # Clone the repository
+        # Clone the repository (use HTTPS for public repos)
         subprocess.run(
-            f"git clone git@github.com:{self.owner}/{self.repo}.git {self.repo_name}",
+            f"git clone https://github.com/{self.owner}/{self.repo}.git {self.repo_name}",
             shell=True,
             check=True,
             stdout=subprocess.DEVNULL,
@@ -269,10 +281,11 @@ class RepoProfile(ABC, metaclass=SingletonMeta):
             )
         dest = self.repo_name if not dest else dest
         if not os.path.exists(dest):
+            # Use HTTPS for public repos (no SSH key needed)
             clone_cmd = (
-                f"git clone git@github.com:{self.mirror_name}.git"
+                f"git clone https://github.com/{self.mirror_name}.git"
                 if dest is None
-                else f"git clone git@github.com:{self.mirror_name}.git {dest}"
+                else f"git clone https://github.com/{self.mirror_name}.git {dest}"
             )
             subprocess.run(
                 clone_cmd,

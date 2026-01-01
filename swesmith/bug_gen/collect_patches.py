@@ -6,6 +6,8 @@ Usage: python -m swesmith.bug_gen.collect_patches logs/bug_gen/<repo>
 NOTE: Must be with respect to a logs/bug_gen/<...>/ directory
 """
 
+from __future__ import annotations
+
 import argparse
 import os
 import json

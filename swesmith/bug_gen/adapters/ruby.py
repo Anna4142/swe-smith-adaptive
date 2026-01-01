@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 from swesmith.constants import TODO_REWRITE, CodeEntity
-from tree_sitter import Language, Parser, Query, QueryCursor
+from tree_sitter import Language, Parser, Query
+from swesmith.bug_gen.adapters._query_cursor_compat import QueryCursor
 import tree_sitter_ruby as tsr
 import warnings
 from swesmith.bug_gen.adapters.utils import build_entity

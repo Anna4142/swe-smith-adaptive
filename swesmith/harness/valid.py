@@ -4,6 +4,8 @@ Purpose: Transform a bunch of patches that cause bugs into a SWE-bench style dat
 Usage: python -m swesmith.harness.valid logs/bug_gen/*_patches.json --workers #
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import os

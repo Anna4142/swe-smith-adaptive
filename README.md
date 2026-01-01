@@ -30,6 +30,28 @@ SWE-smith is a toolkit for training [SWE-agents](https://github.com/SWE-agent/SW
 * Create *unlimited* tasks (e.g., file localization, program repair, [SWE-bench](https://github.com/SWE-bench/SWE-bench)) for that repo.
 * Train an LM to become a better SWE ([SWE-agent-LM-32B](https://huggingface.co/SWE-bench/SWE-agent-LM-32B)).
 
+## 🎯 Adaptive Procedural Bug Generation (Main Feature)
+
+**RLVE-style adaptive bug generation** that automatically scales difficulty based on agent performance. This feature generates a curriculum of progressively harder bugs that adapts to an agent's learning progress, perfect for:
+- **Training SWE-agents** with rejection sampling fine-tuning (RSFT)
+- **Reinforcement Learning from Adaptive Supervision (RLAS)** in RLVE framework
+- **Curriculum learning** where difficulty scales automatically based on agent performance
+
+👉 **[📖 Full Documentation: Adaptive Procedural Bug Generation](swesmith/bug_gen/procedural_adaptive/README.md)**
+
+The adaptive system uses an RLVE-style parameter controller to automatically:
+- Scale difficulty (mutations, complexity) based on agent solve rate
+- Advance to harder bugs when agent performance exceeds threshold
+- Generate curriculum that adapts to agent capabilities
+
+**Quick Start:**
+```bash
+python -m swesmith.train.adaptive_test_advancement \
+    --repo pallets__flask.bc098406 \
+    --bugs_per_level 5 \
+    --max_level 5
+```
+
 ## ⚒️ Build Environments
 If you're interested in turning a GitHub repository into a SWE-gym, install the package from [source](https://swesmith.com/getting_started/installation/).
 

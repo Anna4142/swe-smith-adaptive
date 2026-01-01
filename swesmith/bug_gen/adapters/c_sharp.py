@@ -1,8 +1,11 @@
+from __future__ import annotations
+
 import re
 import warnings
 
 from swesmith.constants import CodeEntity, TODO_REWRITE
-from tree_sitter import Language, Parser, Query, QueryCursor
+from tree_sitter import Language, Parser, Query
+from swesmith.bug_gen.adapters._query_cursor_compat import QueryCursor
 import tree_sitter_c_sharp as tscs
 from swesmith.bug_gen.adapters.utils import build_entity
 

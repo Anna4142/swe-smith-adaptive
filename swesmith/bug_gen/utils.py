@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import hashlib
 import os
 import subprocess
@@ -43,14 +45,23 @@ def apply_code_change(candidate: CodeEntity, bug: BugRewrite) -> None:
         )
 
 
-def apply_patches(repo: str, patch_files: list[str]) -> str | None:
+def apply_patches(repo: str, patch_files: list[str], debug: bool = False) -> str | None:
     """Apply multiple patches to a target local directory, and get the combined patch."""
     cwd = os.getcwd()
     os.chdir(repo)
     try:
         for patch_file in patch_files:
+            # Handle absolute vs relative paths
+            if os.path.isabs(patch_file):
+                patch_path = patch_file  # Absolute path - use directly
+            else:
+                patch_path = os.path.join("..", patch_file)  # Relative path - go up one level
+            
+            if debug:
+                print(f"  DEBUG: Applying {patch_path}")
+                print(f"  DEBUG: cwd={os.getcwd()}, exists={os.path.exists(patch_path)}")
             subprocess.run(
-                ["git", "apply", os.path.join("..", patch_file)], check=True, **DEVNULL
+                ["git", "apply", patch_path], check=True, **DEVNULL
             )
         patch = get_patch(os.getcwd(), reset_changes=True)
 
@@ -106,12 +117,10 @@ def get_patch(repo: str, reset_changes: bool = False):
     ).stdout
     if len(patch.strip()) == 0:
         return None
-    for cleanup_cmd in [
-        f"git -C {repo} restore --staged .",
-        f"git -C {repo} reset --hard",
-        f"git -C {repo} clean -fdx",
-    ]:
-        subprocess.run(cleanup_cmd.split(), check=True, **DEVNULL)
+    # Use shell=True to handle paths with spaces properly
+    subprocess.run(f"git -C {repo!r} restore --staged .", shell=True, check=True, **DEVNULL)
+    subprocess.run(f"git -C {repo!r} reset --hard", shell=True, check=True, **DEVNULL)
+    subprocess.run(f"git -C {repo!r} clean -fdx", shell=True, check=True, **DEVNULL)
     patch_file = os.path.join(repo, TEMP_PATCH)
     with open(patch_file, "w") as f:
         f.write(patch)

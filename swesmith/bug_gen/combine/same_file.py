@@ -17,7 +17,8 @@ import os
 import subprocess
 
 from pathlib import Path
-from swebench.harness.constants import KEY_INSTANCE_ID
+# KEY_INSTANCE_ID = "instance_id" (from swebench, avoiding import for Python 3.9 compatibility)
+KEY_INSTANCE_ID = "instance_id"
 from swesmith.bug_gen.utils import apply_patches, get_combos
 from swesmith.constants import (
     LOG_DIR_BUG_GEN,
@@ -45,7 +46,17 @@ def main(
     )
     repo = bug_gen_dir.strip("/").split("/")[-1]
     bug_gen_dir = Path(bug_gen_dir)
-    registry.get(repo).clone()
+    # Clone repo if not already present (check both cwd and repos/ folder)
+    repos_folder = Path("repos") / repo
+    if not os.path.exists(repo):
+        if repos_folder.exists():
+            # Create symlink to existing repo
+            print(f"[{repo}] Creating symlink to existing repo in repos/")
+            os.symlink(repos_folder.resolve(), repo)
+        else:
+            registry.get(repo).clone()
+    else:
+        print(f"[{repo}] Using existing repo clone")
     folders = [
         x
         for x in os.listdir(bug_gen_dir)
@@ -74,7 +85,9 @@ def main(
                 inst_id = file.split(f"{PREFIX_BUG}__")[-1].split(".diff")[0]
                 if not include_invalid_patches and inst_id not in validated_inst_ids:
                     continue
-                patch_files.append(os.path.join(root, file))
+                # Use absolute path - apply_patches needs absolute paths
+                patch_path = os.path.join(root, file)
+                patch_files.append(os.path.abspath(patch_path))
 
         if len(patch_files) <= 1:
             # Ignore if there is only one patch

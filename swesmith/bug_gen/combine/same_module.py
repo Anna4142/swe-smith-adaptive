@@ -12,7 +12,8 @@ import re
 import subprocess
 
 from pathlib import Path
-from swebench.harness.constants import KEY_INSTANCE_ID
+# KEY_INSTANCE_ID = "instance_id" (from swebench, avoiding import for Python 3.9 compatibility)
+KEY_INSTANCE_ID = "instance_id"
 from swesmith.constants import (
     LOG_DIR_BUG_GEN,
     LOG_DIR_TASKS,
@@ -180,8 +181,17 @@ def main(
         f"[{repo}] Found {len(map_path_to_patches)} modules at file depth {depth} with multiple patches"
     )
 
-    # For each module
-    registry.get(repo).clone()
+    # For each module - clone repo if not already present (check both cwd and repos/ folder)
+    repos_folder = Path("repos") / repo
+    if not os.path.exists(repo):
+        if repos_folder.exists():
+            # Create symlink to existing repo
+            print(f"[{repo}] Creating symlink to existing repo in repos/")
+            os.symlink(repos_folder.resolve(), repo)
+        else:
+            registry.get(repo).clone()
+    else:
+        print(f"[{repo}] Using existing repo clone")
     total_success, total_fails = 0, 0
     for path, patches in tqdm(map_path_to_patches.items()):
         combos = get_combos(patches, num_patches, max_combos)

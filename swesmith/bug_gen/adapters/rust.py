@@ -1,9 +1,12 @@
+from __future__ import annotations
+
 import re
 import tree_sitter_rust as tsrs
 import warnings
 
 from swesmith.constants import TODO_REWRITE, CodeEntity, CodeProperty
-from tree_sitter import Language, Parser, Query, QueryCursor
+from tree_sitter import Language, Parser, Query
+from swesmith.bug_gen.adapters._query_cursor_compat import QueryCursor
 from swesmith.bug_gen.adapters.utils import build_entity
 
 RUST_LANGUAGE = Language(tsrs.language())
