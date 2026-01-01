@@ -92,38 +92,39 @@ This implementation follows the **RLVE (Reinforcement Learning in Virtual Enviro
 ### Key Features
 
 - **RLVE-style Parameter Controller**: Follows the RLVE Gym pattern with simple `update()` and `get_parameter_list()` methods
-- **Automatic Difficulty Scaling**: Uses linear scaling for mutations and configurable formulas for patch combination
-- **Rule-based Combination**: Automatically combines patches based on difficulty level (`num_mutations + 1`)
+- **Automatic Difficulty Scaling**: The **number of patches to combine** is the main difficulty parameter
+- **Rule-based Combination**: Combines non-overlapping patches; more patches = harder bugs
 - **All Modifiers Available**: Every level can use all available modifiers, randomly selected based on number of bugs requested
 
 ## How It Works
 
 ### Parameter Controller
 
-The `SWESmithParameterController` manages two scaling parameters:
+The `SWESmithParameterController` controls difficulty through **one main parameter**:
 
-1. **`num_mutations`**: Number of mutations to apply (linear scaling, capped at 5)
-   - Level 0: 1 mutation
-   - Level 1: 2 mutations
-   - Level 2: 3 mutations
-   - Level 3: 4 mutations
-   - Level 4+: 5 mutations (capped)
+**`num_patches_to_combine`** - The number of non-overlapping patches to combine into a single bug.
 
-2. **`num_patches_to_combine`**: Number of patches to combine (configurable formula)
-   - Default: `num_mutations + 1` (linear)
-   - Can be customized using `patch_combination_formula` parameter
-   - See "Patch Combination Formulas" section below for options
+This is the **primary difficulty lever**:
+- **More patches combined = Harder bug** (agent must fix multiple independent issues)
+- Controlled by configurable formulas (linear, exponential, etc.)
+- Each individual patch is a valid, validated bug from the [procedural module](../procedural/)
 
-### Scaling Equations
+| Level | Patches Combined (linear) | Difficulty |
+|-------|---------------------------|------------|
+| 0     | 2 patches                 | Easy       |
+| 1     | 3 patches                 | Medium     |
+| 2     | 4 patches                 | Hard       |
+| 3     | 5 patches                 | Very Hard  |
+| 4+    | 6 patches (capped)        | Expert     |
 
-The controller uses RLVE-style scaling equations:
+### Scaling Formula
 
 ```python
-# Linear scaling (for discrete bounded params)
-num_mutations = min(num_mutations + 1, 5)
+# Default: linear scaling
+num_patches_to_combine = level + 2
 
-# Patch combination (configurable formula)
-num_patches_to_combine = num_mutations + 1  # default linear
+# Or use other formulas: exponential, polynomial, sqrt, etc.
+controller = SWESmithParameterController(patch_combination_formula="exponential")
 ```
 
 ### Patch Combination Formulas
