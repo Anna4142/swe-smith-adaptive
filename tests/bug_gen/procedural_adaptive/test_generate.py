@@ -20,18 +20,16 @@ class TestGenerateModule:
         controller = SWESmithParameterController()
         
         # Test initial state
-        params = controller.get_snapshot()
-        assert params.num_mutations == 1
-        assert params.min_complexity == 3
-        assert params.max_complexity == 15
+        params = controller.get_parameter_list()[0]
+        assert params['num_patches_to_combine'] == 2
+        assert params['level'] == 0
         
         # Test after updates (simulating difficulty progression)
         for level in range(3):
             controller.update()
-            params = controller.get_snapshot()
-            assert params.num_mutations == level + 2
-            assert params.min_complexity > 3
-            assert params.max_complexity > 15
+            params = controller.get_parameter_list()[0]
+            assert params['num_patches_to_combine'] == level + 3
+            assert params['level'] == level + 1
     
     @patch('swesmith.bug_gen.procedural_adaptive.generate.subprocess.run')
     @patch('swesmith.bug_gen.procedural_adaptive.generate.registry')
@@ -51,27 +49,6 @@ class TestGenerateModule:
         # Just verify the module structure is correct
         from swesmith.bug_gen.procedural_adaptive.generate import main
         assert callable(main)
-    
-    def test_generate_uses_parameter_controller_complexity(self):
-        """Test that generate filters by parameter controller complexity."""
-        controller = SWESmithParameterController()
-        
-        # Level 0: complexity 3-15
-        params = controller.get_snapshot()
-        assert params.min_complexity == 3
-        assert params.max_complexity == 15
-        
-        # Level 1: complexity should increase
-        controller.update()
-        params = controller.get_snapshot()
-        assert params.min_complexity > 3
-        assert params.max_complexity > 15
-        
-        # Level 2: complexity should increase further
-        controller.update()
-        params = controller.get_snapshot()
-        assert params.min_complexity > 4
-        assert params.max_complexity > 18
 
 
 class TestGenerateModuleStructure:
@@ -97,4 +74,3 @@ class TestGenerateModuleStructure:
         source = inspect.getsource(generate.main)
         # Should contain logic for selecting from all modifiers
         assert "all_modifiers" in source or "MAP_EXT_TO_MODIFIERS" in source
-

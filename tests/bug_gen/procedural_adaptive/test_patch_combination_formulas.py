@@ -1,7 +1,8 @@
 """
 Test different patch combination formulas for RLVE progression.
 
-Tests each formula type up to level 3 to verify they work correctly.
+Tests each formula type up to level 5 to verify they work correctly.
+All formulas have NO CAP - difficulty scales indefinitely.
 """
 
 import sys
@@ -14,7 +15,7 @@ sys.path.insert(0, str(SWESMITH_ROOT))
 from swesmith.bug_gen.procedural_adaptive.parameter_controller import SWESmithParameterController
 
 
-def test_formula(formula_name: str, max_level: int = 3) -> dict:
+def test_formula(formula_name: str, max_level: int = 5) -> dict:
     """
     Test a specific patch combination formula up to max_level.
     
@@ -34,15 +35,10 @@ def test_formula(formula_name: str, max_level: int = 3) -> dict:
         
         progression.append({
             "level": level,
-            "num_mutations": params["num_mutations"],
-            "min_complexity": params["min_complexity"],
-            "max_complexity": params["max_complexity"],
             "num_patches_to_combine": num_patches,
         })
         
-        print(f"  Level {level}: mutations={params['num_mutations']}, "
-              f"complexity={params['min_complexity']}-{params['max_complexity']}, "
-              f"patches_to_combine={num_patches}")
+        print(f"  Level {level}: patches_to_combine={num_patches}")
         
         if level < max_level:
             controller.update()
@@ -54,18 +50,16 @@ def test_formula(formula_name: str, max_level: int = 3) -> dict:
 def main():
     """Test all patch combination formulas."""
     print("\n" + "="*60)
-    print("TESTING PATCH COMBINATION FORMULAS")
+    print("TESTING PATCH COMBINATION FORMULAS (NO CAP)")
     print("="*60)
     
     formulas = [
         "linear",
         "exponential",
-        "exponential_capped",
         "polynomial",
         "logarithmic",
         "stepwise",
         "sqrt",
-        "complexity_based",
     ]
     
     results = {}
@@ -73,7 +67,7 @@ def main():
     
     for formula in formulas:
         try:
-            progression = test_formula(formula, max_level=3)
+            progression = test_formula(formula, max_level=5)
             results[formula] = {
                 "status": "PASS",
                 "progression": progression
@@ -108,4 +102,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
