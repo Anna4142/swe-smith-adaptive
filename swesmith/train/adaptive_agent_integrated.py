@@ -850,7 +850,6 @@ def run_adaptive_test(
         params = controller.get_snapshot()
         bugs_at_level = controller.get_num_bugs_to_generate(bugs_per_level)
         print(f"Level {lvl}: mutations={params.num_mutations}, "
-              f"complexity={params.min_complexity}-{params.max_complexity}, "
               f"bugs_to_generate={bugs_at_level}, "
               f"patches_to_combine={params.num_patches_to_combine}")
     print(f"{'='*60}\n")
@@ -1185,8 +1184,8 @@ if __name__ == "__main__":
     parser.add_argument("--sweagent_config", type=str, default="agent/swesmith_gen_gpt.yaml",
                        help="Path to SWE-agent config file (default: agent/swesmith_gen_gpt.yaml)")
     parser.add_argument("--patch_combination_formula", type=str, default="linear", 
-                       choices=["linear", "exponential", "exponential_capped", "polynomial", "logarithmic", "stepwise", "sqrt", "complexity_based"],
-                       help="Formula for combining patches. Options: linear, exponential, exponential_capped, polynomial, logarithmic, stepwise, sqrt, complexity_based")
+                       choices=["linear", "exponential", "exponential_capped", "polynomial", "logarithmic", "stepwise", "sqrt"],
+                       help="Formula for combining patches. Options: linear, exponential, exponential_capped, polynomial, logarithmic, stepwise, sqrt")
     parser.add_argument("--openrouter_api_key", type=str, default=None, help="OpenRouter API key for difficulty rating (or set OPENROUTER_API_KEY env var)")
     
     args = parser.parse_args()

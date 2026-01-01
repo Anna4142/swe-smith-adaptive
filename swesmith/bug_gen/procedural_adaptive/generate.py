@@ -2,7 +2,6 @@
 Purpose: Given a repository, procedurally generate bugs with RLVE-style difficulty control.
 
 Same interface as procedural/generate.py but with difficulty_level parameter that controls:
-- Complexity filtering (min/max lines)
 - Number of mutations
 - Rule-based combination (num_mutations + 1 patches)
 
@@ -136,7 +135,6 @@ def main(
     params = controller.get_snapshot()
     
     print(f"[bold]Difficulty Level {difficulty_level} (RLVE Controller)[/bold]")
-    print(f"  Complexity: {params.min_complexity}-{params.max_complexity}")
     print(f"  Mutations: {params.num_mutations}")
     print(f"  Patches to combine: {params.num_patches_to_combine}")
     print(f"  [RLVE equations applied {difficulty_level}x]")
@@ -180,18 +178,10 @@ def main(
                 continue
     print(f"Found {len(entities)} entities in {repo}.")
     
-    # Filter by complexity
-    candidates = [
-        e for e in entities
-        if params.min_complexity <= e.complexity <= params.max_complexity
-        and Path(e.file_path).suffix in MAP_EXT_TO_MODIFIERS
-    ]
+    # Use all entities (no complexity filtering)
+    candidates = [e for e in entities if Path(e.file_path).suffix in MAP_EXT_TO_MODIFIERS]
     
-    if not candidates:
-        print(f"No candidates for complexity {params.min_complexity}-{params.max_complexity}, using all")
-        candidates = [e for e in entities if Path(e.file_path).suffix in MAP_EXT_TO_MODIFIERS]
-    
-    print(f"Filtered to {len(candidates)} candidates by complexity.")
+    print(f"Using {len(candidates)} candidates (no complexity filtering).")
     
     # Use ALL available modifiers (not tier-specific)
     # Select as many modifiers as max_bugs requested

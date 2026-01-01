@@ -7,7 +7,6 @@ Follows the RLVE Gym parameter controller pattern:
 
 Implements the difficulty scaling equations from RLVE paper:
 - Linear: N = N + 1 (for discrete bounded params like num_mutations)
-- Exponential: N = int(N * 1.1 + 1) (for continuous params like complexity)
 
 Supports multiple patch combination formulas:
 - "linear": num_patches = num_mutations + 1
@@ -17,7 +16,6 @@ Supports multiple patch combination formulas:
 - "logarithmic": num_patches = int(2 + log(1 + level * 2))
 - "stepwise": stepwise function (2, 3, 4, 5+)
 - "sqrt": num_patches = int(2 + sqrt(level) * 2)
-- "complexity_based": num_patches = int((min_complexity + max_complexity) / 6)
 """
 
 import math
@@ -50,12 +48,10 @@ class SWESmithParameterController:
         Args:
             patch_combination_formula: Formula to use for combining patches.
                 Options: "linear", "exponential", "exponential_capped", "polynomial",
-                "logarithmic", "stepwise", "sqrt", "complexity_based"
+                "logarithmic", "stepwise", "sqrt"
         """
         # SCALING PARAMETERS (change with update)
         self.num_mutations = 1
-        self.min_complexity = 3
-        self.max_complexity = 15
         self.current_level = 0
         self.patch_combination_formula = patch_combination_formula
     
@@ -65,17 +61,11 @@ class SWESmithParameterController:
         
         Applies RLVE-style scaling equations (same as RLVE Gym):
         - num_mutations: min(N + 1, 5)  [LINEAR, capped]
-        - min_complexity: int(N * 1.1 + 1)  [EXPONENTIAL]
-        - max_complexity: int(N * 1.1 + 2)  [EXPONENTIAL, faster]
         """
-        # 1. Increase num_mutations: LINEAR (+1), capped at 5
+        # Increase num_mutations: LINEAR (+1), capped at 5
         self.num_mutations = min(self.num_mutations + 1, 5)
         
-        # 2. Increase complexity bounds: EXPONENTIAL (×1.1 + 1)
-        self.min_complexity = int(self.min_complexity * 1.1 + 1)
-        self.max_complexity = int(self.max_complexity * 1.1 + 2)
-        
-        # 3. Track current level
+        # Track current level
         self.current_level += 1
     
     def get_parameter_list(self) -> List[Dict]:
@@ -86,8 +76,6 @@ class SWESmithParameterController:
         """
         return [{
             "num_mutations": self.num_mutations,
-            "min_complexity": self.min_complexity,
-            "max_complexity": self.max_complexity,
             "num_patches_to_combine": self.get_num_patches_to_combine(),
         }]
     
@@ -103,7 +91,6 @@ class SWESmithParameterController:
         - "logarithmic": num_patches = int(2 + log(1 + level * 2))
         - "stepwise": stepwise function (2, 3, 4, 5+)
         - "sqrt": num_patches = int(2 + sqrt(level) * 2)
-        - "complexity_based": num_patches = int((min_complexity + max_complexity) / 6)
         """
         level = self.current_level
         
@@ -129,7 +116,9 @@ class SWESmithParameterController:
         elif self.patch_combination_formula == "sqrt":
             return int(2 + math.sqrt(level) * 2)
         elif self.patch_combination_formula == "complexity_based":
-            return int((self.min_complexity + self.max_complexity) / 6)
+            # Complexity based formula removed (no longer using complexity)
+            # Fallback to linear
+            return self.num_mutations + 1
         else:
             # Default to linear
             return self.num_mutations + 1
@@ -185,8 +174,9 @@ class SWESmithParameterController:
             # Square root: base + sqrt(level) * 2
             return int(base_count + math.sqrt(level) * 2)
         elif self.patch_combination_formula == "complexity_based":
-            # Complexity based: base + (min_complexity + max_complexity) / 6
-            return int(base_count + (self.min_complexity + self.max_complexity) / 6)
+            # Complexity based formula removed (no longer using complexity)
+            # Fallback to linear
+            return base_count + level
         else:
             # Default to linear
             return base_count + level
@@ -206,7 +196,6 @@ class SWESmithParameterController:
         params = self.get_parameter_list()[0]
         return (
             f"SWESmithParameterController("
-            f"mutations={params['num_mutations']}, "
-            f"complexity={params['min_complexity']}-{params['max_complexity']})"
+            f"mutations={params['num_mutations']})"
         )
 
