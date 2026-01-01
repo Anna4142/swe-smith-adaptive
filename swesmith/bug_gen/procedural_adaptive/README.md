@@ -1114,26 +1114,6 @@ pytest tests/bug_gen/procedural_adaptive/ --cov=swesmith.bug_gen.procedural_adap
 - **RLVE Gym**: Pattern for parameter controllers with `update()` and `get_parameter_list()`
 - **SWE-smith**: Base bug generation framework
 
-## Troubleshooting
-
-### Bugs not generating
-
-- Check that repository is cloned in `repos/` directory
-- Verify Docker image exists: `docker images | grep swesmith`
-- Check that repository has Python files to modify
-
-### Advancement not working
-
-- Verify solve rate calculation: `solved_count / total_bugs`
-- Check threshold: Default is 0.6 (60%)
-- Ensure bugs are being validated correctly
-
-### Parameter controller not updating
-
-- Verify `controller.update()` is called after advancement
-- Check that solve rate >= threshold
-- Ensure level is being incremented correctly
-
 ## Contributing
 
 When adding new features:
