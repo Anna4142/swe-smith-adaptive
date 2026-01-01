@@ -692,7 +692,7 @@ python -m swesmith.bug_gen.procedural_adaptive.generate \
 **Output**:
 - Bugs saved to: `logs/bug_gen/pallets__flask.bc098406/`
 - Format: `bug__adaptive_d0_{modifier}__{hash}.diff`
-- Parameters: `num_mutations=1`, `min_complexity=3`, `max_complexity=15`
+- Parameters: `num_mutations=1`
 
 ### Example 2: Run Adaptive Loop to Level 3
 
@@ -726,8 +726,6 @@ params = controller.get_parameter_list()[0]
 print(params)
 # {
 #     'num_mutations': 1,
-#     'min_complexity': 3,
-#     'max_complexity': 15,
 #     'num_patches_to_combine': 2
 # }
 
@@ -737,8 +735,6 @@ params = controller.get_parameter_list()[0]
 print(params)
 # {
 #     'num_mutations': 2,
-#     'min_complexity': 4,
-#     'max_complexity': 18,
 #     'num_patches_to_combine': 3
 # }
 ```
@@ -831,6 +827,8 @@ python -m swesmith.train.adaptive_test_advancement \
 
 ## File Structure
 
+### Code Structure
+
 ```
 swesmith/bug_gen/procedural_adaptive/
 ├── __init__.py              # Module exports
@@ -844,7 +842,8 @@ swesmith/bug_gen/combine_adaptive/
 └── generate.py
 
 swesmith/train/
-└── adaptive_test_advancement.py  # Full adaptive loop script
+├── adaptive_test_advancement.py  # Full adaptive loop script (mock agent)
+└── adaptive_agent_integrated.py  # Real SWE-agent integration
 
 tests/bug_gen/procedural_adaptive/
 ├── test_parameter_controller.py        # Parameter controller unit tests
@@ -859,6 +858,97 @@ tests/bug_gen/procedural_adaptive/
 
 tests/train/
 └── test_adaptive_test_advancement.py    # Adaptive loop integration tests
+```
+
+### Output Structure (Generated Bugs)
+
+When you generate bugs, the system creates the following directory structure:
+
+```
+logs/bug_gen/{repo}/
+├── __Users__...__main.py/          # Individual bugs in main.py (e.g., 16 bugs)
+│   ├── bug__adaptive_d0_func_pm_remove_wrapper__{hash}.diff
+│   ├── metadata__adaptive_d0_func_pm_remove_wrapper__{hash}.json
+│   └── ...
+├── __Users__...__parser.py/        # Individual bugs in parser.py (e.g., 7 bugs)
+│   ├── bug__adaptive_d0_func_pm_*__{hash}.diff
+│   └── ...
+├── __Users__...__cli.py/           # Individual bugs in cli.py (e.g., 4 bugs)
+├── __Users__...__init__.py/        # Individual bugs in __init__.py (e.g., 3 bugs)
+├── __Users__...__variables.py/     # Individual bugs in variables.py (e.g., 3 bugs)
+└── combine_module/                 # Combined bugs directory
+    ├── bug__combine_module__combine_module_2patch_1__{hash}.diff  (2 KB)
+    ├── bug__combine_module__combine_module_2patch_2__{hash}.diff  (1 KB)
+    ├── bug__combine_module__combine_module__{hash}.diff           (4 KB)
+    └── metadata__combine_module__*.json                             (metadata)
+
+logs/run_validation/{repo}/
+├── {repo}.adaptive_d0_combine_module__{hash}/  ✅ Valid combined bug
+│   ├── report.json                              # Validation report
+│   ├── patch.diff                               # Bug patch
+│   └── ...
+├── {repo}.adaptive_d0_func_pm_*__{hash}/        # Individual bugs
+│   ├── report.json
+│   └── ...
+└── ... (total validated bugs)
+
+logs/bug_gen/
+├── {repo}_adaptive_d0_patches.json  (39 KB) - Level 0 bugs
+├── {repo}_adaptive_d1_patches.json  (40 KB) - Level 1 bugs
+├── {repo}_adaptive_d2_patches.json  (28 KB) - Level 2 bugs
+└── {repo}_combine_module_patches.json          - Combined bugs
+```
+
+#### Understanding the Output
+
+1. **Individual Bugs (Generated)**:
+   - Located in `logs/bug_gen/{repo}/` organized by file path
+   - Format: `bug__adaptive_d{level}_{modifier}__{hash}.diff`
+   - Each bug has a corresponding `metadata__*.json` file
+   - Bugs are grouped by the file they modify
+   - Example: `theskumar__python-dotenv.2b8635b7` has bugs in `main.py` (16 bugs), `parser.py` (7 bugs), `cli.py` (4 bugs), etc.
+
+2. **Combined Bugs**:
+   - Located in `logs/bug_gen/{repo}/combine_module/`
+   - Format: `bug__combine_module__{description}__{hash}.diff`
+   - Created by combining 2+ non-overlapping individual bugs
+   - Larger file sizes indicate more patches combined
+   - Example: `bug__combine_module__combine_module_2patch_1__4c6jpt6u.diff` (2 KB)
+
+3. **Validation Reports**:
+   - Located in `logs/run_validation/{repo}/`
+   - Each validated bug has its own directory with:
+     - `report.json`: Validation results (FAIL_TO_PASS, PASS_TO_PASS tests)
+     - `patch.diff`: The bug patch
+   - ✅ Valid bugs have `FAIL_TO_PASS` tests (bugs that break tests)
+   - Example: `theskumar__python-dotenv.2b8635b7.adaptive_d0_combine_module__4c6jpt6u/` contains validation report
+
+4. **Patches JSON Files**:
+   - Located in `logs/bug_gen/`
+   - Format: `{repo}_adaptive_d{level}_patches.json`
+   - Contains all bugs for a specific level in JSON format
+   - Used for validation and evaluation
+   - Combined bugs: `{repo}_combine_module_patches.json`
+   - Example: `theskumar__python-dotenv.2b8635b7_adaptive_d0_patches.json` (39 KB)
+
+#### Example: Looking at Generated Bugs
+
+```bash
+# List individual bugs
+ls logs/bug_gen/theskumar__python-dotenv.2b8635b7/__Users__...__main.py/
+# Shows: bug__adaptive_d0_func_pm_remove_wrapper__*.diff files
+
+# List combined bugs
+ls logs/bug_gen/theskumar__python-dotenv.2b8635b7/combine_module/
+# Shows: bug__combine_module__*.diff files
+
+# Check validation results
+ls logs/run_validation/theskumar__python-dotenv.2b8635b7/
+# Shows: directories for each validated bug (e.g., 68 total validated bugs)
+
+# View a validation report
+cat logs/run_validation/theskumar__python-dotenv.2b8635b7/{bug_id}/report.json
+# Shows: FAIL_TO_PASS and PASS_TO_PASS test lists
 ```
 
 ## Testing
