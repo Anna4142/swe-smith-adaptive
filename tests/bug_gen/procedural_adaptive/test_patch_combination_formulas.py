@@ -15,7 +15,7 @@ sys.path.insert(0, str(SWESMITH_ROOT))
 from swesmith.bug_gen.procedural_adaptive.parameter_controller import SWESmithParameterController
 
 
-def test_formula(formula_name: str, max_level: int = 5) -> dict:
+def run_formula_test(formula_name: str, max_level: int = 5) -> dict:
     """
     Test a specific patch combination formula up to max_level.
     
@@ -67,7 +67,7 @@ def main():
     
     for formula in formulas:
         try:
-            progression = test_formula(formula, max_level=5)
+            progression = run_formula_test(formula, max_level=5)
             results[formula] = {
                 "status": "PASS",
                 "progression": progression
