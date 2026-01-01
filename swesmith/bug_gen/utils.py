@@ -8,7 +8,11 @@ from dotenv import load_dotenv
 from itertools import combinations
 from swesmith.constants import TEMP_PATCH, BugRewrite, CodeEntity
 
-load_dotenv()
+try:
+    load_dotenv()
+except (PermissionError, OSError):
+    # If .env file can't be read (e.g., sandboxing), continue without it
+    pass
 
 
 DEVNULL = {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
@@ -75,8 +79,13 @@ def apply_patches(repo: str, patch_files: list[str], debug: bool = False) -> str
     finally:
         if os.path.exists(TEMP_PATCH):
             os.remove(TEMP_PATCH)
-        subprocess.run(["git", "-C", ".", "reset", "--hard"], check=True, **DEVNULL)
-        subprocess.run(["git", "clean", "-fdx"], check=True, **DEVNULL)
+        # Reset git state before changing directory back
+        try:
+            subprocess.run(["git", "reset", "--hard"], check=True, **DEVNULL)
+            subprocess.run(["git", "clean", "-fdx"], check=True, **DEVNULL)
+        except subprocess.CalledProcessError:
+            # If git reset fails (e.g., not a git repo or sandboxing), continue anyway
+            pass
         os.chdir(cwd)
 
 

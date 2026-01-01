@@ -49,7 +49,11 @@ from swesmith.constants import (
 from unidiff import PatchSet
 
 
-load_dotenv()
+try:
+    load_dotenv()
+except (PermissionError, OSError):
+    # If .env file can't be read (e.g., sandboxing), continue without it
+    pass
 
 
 class SingletonMeta(ABCMeta):

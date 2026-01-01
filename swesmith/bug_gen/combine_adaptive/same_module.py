@@ -48,7 +48,6 @@ def combine_same_module_with_controller(
     
     print(f"[Level {difficulty_level}]: Combining {num_patches} patches per module")
     print(f"  Controller params: mutations={params.num_mutations}, "
-          f"complexity={params.min_complexity}-{params.max_complexity}, "
           f"formula={controller.patch_combination_formula}")
     
     # Ensure task instances file exists (needed by combine_same_module)

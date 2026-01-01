@@ -612,48 +612,10 @@ def run_adaptive_test(
     # PRE-GENERATION: Generate and validate ALL non-overlapping bugs ONCE (at base level)
     # Then at each level, we just COMBINE different numbers of these pre-existing bugs
     print(f"\n{'='*60}")
-    print(f"PRE-GENERATION: Generate ALL non-overlapping bugs once (base level)")
+    print(f"PRE-GENERATION: Check for existing validated bugs")
     print(f"{'='*60}")
     
-    # Calculate total bugs needed (sum across all levels for combination)
-    # At each level, we combine N bugs, so we need enough total bugs
-    max_patches_to_combine = 0
-    controller_temp = SWESmithParameterController(patch_combination_formula=patch_combination_formula)
-    for lvl in range(start_level, max_level + 1):
-        controller_temp = SWESmithParameterController(patch_combination_formula=patch_combination_formula)
-        for _ in range(lvl):
-            controller_temp.update()
-        patches_to_combine = controller_temp.get_num_patches_to_combine()
-        max_patches_to_combine = max(max_patches_to_combine, patches_to_combine)
-    
-    # Generate a large pool of non-overlapping bugs at base level (level 0)
-    # We need enough bugs to combine at the highest level
-    # Generate enough for all levels: max_patches_to_combine * (number of combinations we want)
-    pool_size = max(max_patches_to_combine * 20, 50)  # Generate enough for many combinations
-    
-    print(f"  Max patches to combine (highest level): {max_patches_to_combine}")
-    print(f"  Generating {pool_size} non-overlapping bugs at base level (level 0)...")
-    print(f"  These will be combined at each level (2, 3, 4, etc. patches)")
-    
-    seed = 42
-    generation_success = step1_generate_bugs(repo, 0, pool_size, seed, non_overlapping=True)
-    if not generation_success:
-        print(f"  ❌ Pre-generation failed!")
-        return
-    
-    # Collect all generated bugs
-    print(f"\n  Collecting all generated bugs...")
-    patches_file_all = step2_collect_patches(repo, level=0, collect_all=False)
-    if not patches_file_all:
-        print(f"  ❌ Failed to collect patches!")
-        return
-    
-    # Validate ALL bugs once
-    print(f"  Validating {pool_size} bugs (this may take a while)...")
-    step3_validate_harness(patches_file_all)
-    
-    # Get all validated bugs (all at level 0, non-overlapping)
-    print(f"  Organizing validated bugs into pool...")
+    # Check if validated bugs already exist
     validated_pool = []
     val_dir = SWESMITH_ROOT / "logs" / "run_validation" / repo
     if val_dir.exists():
@@ -677,8 +639,80 @@ def run_adaptive_test(
     
     # Shuffle pool for random selection
     random.shuffle(validated_pool)
-    print(f"  ✅ Pre-generation complete! {len(validated_pool)} validated bugs in pool.")
-    print(f"  At each level, we'll combine N of these bugs (no new generation needed!)\n")
+    
+    if len(validated_pool) > 0:
+        print(f"  ✅ Found {len(validated_pool)} existing validated bugs in pool.")
+        print(f"  ⏭️  Skipping pre-generation - using existing bugs.\n")
+    else:
+        print(f"  ℹ️  No existing validated bugs found. Starting pre-generation...")
+        print(f"{'='*60}")
+        print(f"PRE-GENERATION: Generate ALL non-overlapping bugs once (base level)")
+        print(f"{'='*60}")
+        
+        # Calculate total bugs needed (sum across all levels for combination)
+        # At each level, we combine N bugs, so we need enough total bugs
+        max_patches_to_combine = 0
+        controller_temp = SWESmithParameterController(patch_combination_formula=patch_combination_formula)
+        for lvl in range(start_level, max_level + 1):
+            controller_temp = SWESmithParameterController(patch_combination_formula=patch_combination_formula)
+            for _ in range(lvl):
+                controller_temp.update()
+            patches_to_combine = controller_temp.get_num_patches_to_combine()
+            max_patches_to_combine = max(max_patches_to_combine, patches_to_combine)
+        
+        # Generate a large pool of non-overlapping bugs at base level (level 0)
+        # We need enough bugs to combine at the highest level
+        # Generate enough for all levels: max_patches_to_combine * (number of combinations we want)
+        pool_size = max(max_patches_to_combine * 20, 50)  # Generate enough for many combinations
+        
+        print(f"  Max patches to combine (highest level): {max_patches_to_combine}")
+        print(f"  Generating {pool_size} non-overlapping bugs at base level (level 0)...")
+        print(f"  These will be combined at each level (2, 3, 4, etc. patches)")
+        
+        seed = 42
+        generation_success = step1_generate_bugs(repo, 0, pool_size, seed, non_overlapping=True)
+        if not generation_success:
+            print(f"  ❌ Pre-generation failed!")
+            return
+        
+        # Collect all generated bugs
+        print(f"\n  Collecting all generated bugs...")
+        patches_file_all = step2_collect_patches(repo, level=0, collect_all=False)
+        if not patches_file_all:
+            print(f"  ❌ Failed to collect patches!")
+            return
+        
+        # Validate ALL bugs once
+        print(f"  Validating {pool_size} bugs (this may take a while)...")
+        step3_validate_harness(patches_file_all)
+        
+        # Get all validated bugs (all at level 0, non-overlapping)
+        print(f"  Organizing validated bugs into pool...")
+        validated_pool = []
+        val_dir = SWESMITH_ROOT / "logs" / "run_validation" / repo
+        if val_dir.exists():
+            for bug_dir in val_dir.iterdir():
+                if not bug_dir.is_dir() or "combine_module" in bug_dir.name:
+                    continue
+                report_file = bug_dir / "report.json"
+                if report_file.exists():
+                    try:
+                        with open(report_file) as f:
+                            report = json.load(f)
+                        f2p = report.get("FAIL_TO_PASS", [])
+                        if f2p and "_d0_" in bug_dir.name:  # Only level 0 bugs
+                            validated_pool.append({
+                                "instance_id": bug_dir.name,
+                                "report_path": str(report_file),
+                                "fail_to_pass": len(f2p)
+                            })
+                    except:
+                        pass
+        
+        # Shuffle pool for random selection
+        random.shuffle(validated_pool)
+        print(f"  ✅ Pre-generation complete! {len(validated_pool)} validated bugs in pool.")
+        print(f"  At each level, we'll combine N of these bugs (no new generation needed!)\n")
     
     while current_level <= max_level:
         print(f"\n{'#'*60}")
@@ -701,18 +735,16 @@ def run_adaptive_test(
         print(f"\n🎯 Level {current_level}: Select {target_bugs} bugs from pool → Combine {num_patches_to_combine} patches")
         print(f"   Selecting from pre-validated pool (no generation/validation needed)...\n")
         
-        # Select exactly target_bugs from the pre-validated pool
+        # Select target_bugs from the pre-validated pool (REUSE - don't remove from pool)
         if len(validated_pool) < target_bugs:
             print(f"  ⚠️  Only {len(validated_pool)} bugs available in pool (need {target_bugs})")
             print(f"  ⚠️  Using all available bugs...")
             valid_bugs = validated_pool[:]
-            validated_pool = []  # Clear pool
         else:
-            # Select exactly target_bugs from the pool
+            # Select exactly target_bugs from the pool (reuse - don't deplete pool)
             valid_bugs = validated_pool[:target_bugs]
-            validated_pool = validated_pool[target_bugs:]  # Remove selected bugs from pool
-            print(f"  ✅ Selected {len(valid_bugs)} bugs from pre-validated pool")
-            print(f"  📋 Remaining in pool: {len(validated_pool)} bugs")
+            print(f"  ✅ Selected {len(valid_bugs)} bugs from pre-validated pool (reusable)")
+            print(f"  📋 Pool still has: {len(validated_pool)} bugs (not depleted)")
         
         if len(valid_bugs) < num_patches_to_combine:
             print(f"\n  ❌ Not enough bugs selected for level {current_level} (need {num_patches_to_combine} to combine, have {len(valid_bugs)})")

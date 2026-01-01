@@ -179,15 +179,16 @@ def main(
     print(f"Found {len(entities)} entities in {repo}.")
     
     # Use all entities (no complexity filtering)
-    candidates = [e for e in entities if Path(e.file_path).suffix in MAP_EXT_TO_MODIFIERS]
+        candidates = [e for e in entities if Path(e.file_path).suffix in MAP_EXT_TO_MODIFIERS]
     
     print(f"Using {len(candidates)} candidates (no complexity filtering).")
     
-    # Use ALL available modifiers (not tier-specific)
+    # Use modifiers only for extensions in this repo (avoid Rust modifiers for Python repos etc.)
     # Select as many modifiers as max_bugs requested
     all_modifiers = []
-    for pm_list in MAP_EXT_TO_MODIFIERS.values():
-        all_modifiers.extend(pm_list)
+    for ext in rp.exts:
+        if ext in MAP_EXT_TO_MODIFIERS:
+            all_modifiers.extend(MAP_EXT_TO_MODIFIERS[ext])
     
     # If max_bugs > 0, select that many modifiers randomly
     # Otherwise use all modifiers
