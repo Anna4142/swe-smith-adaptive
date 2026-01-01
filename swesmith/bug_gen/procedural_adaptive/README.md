@@ -282,32 +282,19 @@ The system advances to the next difficulty level when:
 
 ## Installation
 
-This module is part of SWE-smith. To use the adaptive procedural bug generation:
+This module is part of SWE-smith. Follow the [official SWE-smith installation guide](https://swesmith.com/getting_started/installation/).
 
-1. **Install SWE-smith** (if not already installed):
-   ```bash
-   git clone https://github.com/SWE-bench/SWE-smith.git
-   cd SWE-smith
-   pip install -e .
-   ```
+```bash
+# Install SWE-smith
+git clone https://github.com/SWE-bench/SWE-smith.git
+cd SWE-smith
+pip install -e .
 
-2. **Install dependencies** (if needed):
-   ```bash
-   pip install rich tqdm
-   ```
+# Ensure Docker is running (required for validation)
+docker --version
+```
 
-3. **Ensure Docker is running** (required for validation):
-   ```bash
-   docker --version
-   ```
-
-4. **Clone a repository** to generate bugs for:
-   ```bash
-   # Repository should be in repos/ directory
-   # Format: repos/{owner}__{repo}.{commit_hash}/
-   ```
-
-No additional installation is required beyond the base SWE-smith setup. The adaptive procedural module uses the same dependencies as the standard procedural module.
+No additional installation is required beyond the base SWE-smith setup.
 
 ## Usage
 
