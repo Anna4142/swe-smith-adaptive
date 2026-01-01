@@ -1,0 +1,31 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..506336e 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -86,19 +86,19 @@ class DotEnv:
+                     yield mapping.key, mapping.value
+ 
+     def set_as_environment_variables(self) -> bool:
+-        """
+-        Load the current dotenv as system environment variable.
+-        """
+-        if not self.dict():
+-            return False
++
++        return True
+ 
+         for k, v in self.dict().items():
+             if k in os.environ and not self.override:
+                 continue
+             if v is not None:
+                 os.environ[k] = v
+-
+-        return True
++        """
++        Load the current dotenv as system environment variable.
++        """
++        if not self.dict():
++            return False
+ 
+     def get(self, key: str) -> Optional[str]:
+         """

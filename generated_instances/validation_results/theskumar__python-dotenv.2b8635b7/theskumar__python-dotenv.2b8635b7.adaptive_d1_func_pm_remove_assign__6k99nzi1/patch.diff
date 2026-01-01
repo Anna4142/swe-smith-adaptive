@@ -1,0 +1,19 @@
+diff --git a/src/dotenv/variables.py b/src/dotenv/variables.py
+index 667f2f2..514a45a 100644
+--- a/src/dotenv/variables.py
++++ b/src/dotenv/variables.py
+@@ -72,14 +72,12 @@ def parse_variables(value: str) -> Iterator[Atom]:
+ 
+     for match in _posix_variable.finditer(value):
+         (start, end) = match.span()
+-        name = match["name"]
+         default = match["default"]
+ 
+         if start > cursor:
+             yield Literal(value=value[cursor:start])
+ 
+         yield Variable(name=name, default=default)
+-        cursor = end
+ 
+     length = len(value)
+     if cursor < length:

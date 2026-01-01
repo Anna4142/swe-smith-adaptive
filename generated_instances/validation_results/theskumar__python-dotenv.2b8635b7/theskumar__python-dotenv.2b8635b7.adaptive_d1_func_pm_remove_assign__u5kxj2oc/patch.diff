@@ -1,0 +1,12 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..4c40bf5 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -103,7 +103,6 @@ class DotEnv:
+     def get(self, key: str) -> Optional[str]:
+         """
+         """
+-        data = self.dict()
+ 
+         if key in data:
+             return data[key]

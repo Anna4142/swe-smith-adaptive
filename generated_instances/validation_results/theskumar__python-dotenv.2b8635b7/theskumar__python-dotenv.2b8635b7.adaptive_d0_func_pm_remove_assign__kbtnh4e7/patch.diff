@@ -1,0 +1,12 @@
+diff --git a/src/dotenv/parser.py b/src/dotenv/parser.py
+index 735f14a..7737b3d 100644
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -144,7 +144,6 @@ def parse_binding(reader: Reader) -> Binding:
+                 error=False,
+             )
+         reader.read_regex(_export)
+-        key = parse_key(reader)
+         reader.read_regex(_whitespace)
+         if reader.peek(1) == "=":
+             reader.read_regex(_equal_sign)

@@ -1,0 +1,12 @@
+diff --git a/src/dotenv/parser.py b/src/dotenv/parser.py
+index 735f14a..76a5a07 100644
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -88,7 +88,6 @@ class Reader:
+         return result
+ 
+     def read_regex(self, regex: Pattern[str]) -> Sequence[str]:
+-        match = regex.match(self.string, self.position.chars)
+         if match is None:
+             raise Error("read_regex: Pattern not found")
+         self.position.advance(self.string[match.start():match.end()])

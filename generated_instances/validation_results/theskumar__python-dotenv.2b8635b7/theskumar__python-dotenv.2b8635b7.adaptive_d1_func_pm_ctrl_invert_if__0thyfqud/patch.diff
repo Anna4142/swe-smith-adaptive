@@ -1,0 +1,24 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..0798439 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -292,9 +292,6 @@ def find_dotenv(
+         return not hasattr(main, '__file__')
+ 
+     if usecwd or _is_interactive() or getattr(sys, 'frozen', False):
+-        # Should work without __file__, e.g. in REPL or IPython notebook.
+-        path = os.getcwd()
+-    else:
+         # will work for .py files
+         frame = sys._getframe()
+         current_file = __file__
+@@ -306,6 +303,9 @@ def find_dotenv(
+             frame = frame.f_back
+         frame_filename = frame.f_code.co_filename
+         path = os.path.dirname(os.path.abspath(frame_filename))
++    else:
++        # Should work without __file__, e.g. in REPL or IPython notebook.
++        path = os.getcwd()
+ 
+     for dirname in _walk_to_root(path):
+         check_path = os.path.join(dirname, filename)

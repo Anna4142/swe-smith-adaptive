@@ -1,0 +1,19 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..41e1f9c 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -23,13 +23,7 @@ logger = logging.getLogger(__name__)
+ 
+ 
+ def with_warn_for_invalid_lines(mappings: Iterator[Binding]) -> Iterator[Binding]:
+-    for mapping in mappings:
+-        if mapping.error:
+-            logger.warning(
+-                "Python-dotenv could not parse statement starting at line %s",
+-                mapping.original.line,
+-            )
+-        yield mapping
++    pass
+ 
+ 
+ class DotEnv:

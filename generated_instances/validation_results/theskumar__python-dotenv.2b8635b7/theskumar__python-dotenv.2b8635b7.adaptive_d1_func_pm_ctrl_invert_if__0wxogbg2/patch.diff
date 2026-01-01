@@ -1,0 +1,16 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..744bfdc 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -176,9 +176,9 @@ def set_key(
+     else:
+         value_out = value_to_set
+     if export:
+-        line_out = f'export {key_to_set}={value_out}\n'
+-    else:
+         line_out = f"{key_to_set}={value_out}\n"
++    else:
++        line_out = f'export {key_to_set}={value_out}\n'
+ 
+     with rewrite(dotenv_path, encoding=encoding) as (source, dest):
+         replaced = False

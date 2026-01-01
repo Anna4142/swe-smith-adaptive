@@ -1,0 +1,14 @@
+diff --git a/src/dotenv/variables.py b/src/dotenv/variables.py
+index 667f2f2..0e6efa7 100644
+--- a/src/dotenv/variables.py
++++ b/src/dotenv/variables.py
+@@ -75,9 +75,6 @@ def parse_variables(value: str) -> Iterator[Atom]:
+         name = match["name"]
+         default = match["default"]
+ 
+-        if start > cursor:
+-            yield Literal(value=value[cursor:start])
+-
+         yield Variable(name=name, default=default)
+         cursor = end
+ 

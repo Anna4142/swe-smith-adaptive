@@ -1,0 +1,16 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..2b023db 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -218,9 +218,9 @@ def unset_key(
+     with rewrite(dotenv_path, encoding=encoding) as (source, dest):
+         for mapping in with_warn_for_invalid_lines(parse_stream(source)):
+             if mapping.key == key_to_unset:
+-                removed = True
+-            else:
+                 dest.write(mapping.original.string)
++            else:
++                removed = True
+ 
+     if not removed:
+         logger.warning("Key %s not removed from %s - key doesn't exist.", key_to_unset, dotenv_path)

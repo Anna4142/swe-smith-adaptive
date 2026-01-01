@@ -1,0 +1,13 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..c5994a1 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -96,7 +96,7 @@ class DotEnv:
+             if k in os.environ and not self.override:
+                 continue
+             if v is not None:
+-                os.environ[k] = v
++                pass
+ 
+         return True
+ 

@@ -1,0 +1,17 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..a645d60 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -92,12 +92,6 @@ class DotEnv:
+         if not self.dict():
+             return False
+ 
+-        for k, v in self.dict().items():
+-            if k in os.environ and not self.override:
+-                continue
+-            if v is not None:
+-                os.environ[k] = v
+-
+         return True
+ 
+     def get(self, key: str) -> Optional[str]:

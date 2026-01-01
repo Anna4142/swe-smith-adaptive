@@ -1,0 +1,16 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..f55a322 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -265,11 +265,9 @@ def _walk_to_root(path: str) -> Iterator[str]:
+         path = os.path.dirname(path)
+ 
+     last_dir = None
+-    current_dir = os.path.abspath(path)
+     while last_dir != current_dir:
+         yield current_dir
+         parent_dir = os.path.abspath(os.path.join(current_dir, os.path.pardir))
+-        last_dir, current_dir = current_dir, parent_dir
+ 
+ 
+ def find_dotenv(

@@ -1,0 +1,16 @@
+diff --git a/src/dotenv/__init__.py b/src/dotenv/__init__.py
+index 7f4c631..42569ee 100644
+--- a/src/dotenv/__init__.py
++++ b/src/dotenv/__init__.py
+@@ -32,9 +32,9 @@ def get_cli_string(
+             command.append(key)
+             if value:
+                 if ' ' in value:
+-                    command.append(f'"{value}"')
+-                else:
+                     command.append(value)
++                else:
++                    command.append(f'"{value}"')
+ 
+     return ' '.join(command).strip()
+ 

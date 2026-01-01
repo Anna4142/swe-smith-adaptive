@@ -1,0 +1,15 @@
+diff --git a/src/dotenv/parser.py b/src/dotenv/parser.py
+index 735f14a..48c397c 100644
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -106,10 +106,6 @@ def parse_key(reader: Reader) -> Optional[str]:
+     char = reader.peek(1)
+     if char == "#":
+         return None
+-    elif char == "'":
+-        (key,) = reader.read_regex(_single_quoted_key)
+-    else:
+-        (key,) = reader.read_regex(_unquoted_key)
+     return key
+ 
+ 

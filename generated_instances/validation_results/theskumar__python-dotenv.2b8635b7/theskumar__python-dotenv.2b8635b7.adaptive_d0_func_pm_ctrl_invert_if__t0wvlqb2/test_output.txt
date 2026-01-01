@@ -1,0 +1,400 @@
++ cd /testbed
++ : '>>>>> Start Test Output'
++ source /opt/miniconda3/bin/activate
+++ _CONDA_ROOT=/opt/miniconda3
+++ . /opt/miniconda3/etc/profile.d/conda.sh
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ '[' -z '' ']'
++++ export CONDA_SHLVL=0
++++ CONDA_SHLVL=0
++++ '[' -n '' ']'
++++++ dirname /opt/miniconda3/bin/conda
+++++ dirname /opt/miniconda3/bin
++++ PATH=/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export PATH
++++ '[' -z '' ']'
++++ PS1=
+++ conda activate
+++ local cmd=activate
+++ case "$cmd" in
+++ __conda_activate activate
+++ '[' -n '' ']'
+++ local ask_conda
++++ PS1=
++++ __conda_exe shell.posix activate
++++ /opt/miniconda3/bin/conda shell.posix activate
+++ ask_conda='PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ eval 'PS1='\''(base) '\''
+export PATH='\''/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++++ PS1='(base) '
++++ export PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ PATH=/opt/miniconda3/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++++ export CONDA_PREFIX=/opt/miniconda3
++++ CONDA_PREFIX=/opt/miniconda3
++++ export CONDA_SHLVL=1
++++ CONDA_SHLVL=1
++++ export CONDA_DEFAULT_ENV=base
++++ CONDA_DEFAULT_ENV=base
++++ export 'CONDA_PROMPT_MODIFIER=(base) '
++++ CONDA_PROMPT_MODIFIER='(base) '
++++ export CONDA_EXE=/opt/miniconda3/bin/conda
++++ CONDA_EXE=/opt/miniconda3/bin/conda
++++ export _CE_M=
++++ _CE_M=
++++ export _CE_CONDA=
++++ _CE_CONDA=
++++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ __conda_hashr
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
++ conda activate testbed
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate testbed
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(base) '
+++ __conda_exe shell.posix activate testbed
+++ /opt/miniconda3/bin/conda shell.posix activate testbed
++ ask_conda='PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
++ eval 'PS1='\''(testbed) '\''
+export PATH='\''/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'\''
+export CONDA_PREFIX='\''/opt/miniconda3/envs/testbed'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''testbed'\''
+export CONDA_PROMPT_MODIFIER='\''(testbed) '\''
+export CONDA_PREFIX_1='\''/opt/miniconda3'\''
+export CONDA_EXE='\''/opt/miniconda3/bin/conda'\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+export CONDA_PYTHON_EXE='\''/opt/miniconda3/bin/python'\'''
+++ PS1='(testbed) '
+++ export PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ PATH=/opt/miniconda3/envs/testbed/bin:/opt/miniconda3/condabin:/opt/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+++ export CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ CONDA_PREFIX=/opt/miniconda3/envs/testbed
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=testbed
+++ CONDA_DEFAULT_ENV=testbed
+++ export 'CONDA_PROMPT_MODIFIER=(testbed) '
+++ CONDA_PROMPT_MODIFIER='(testbed) '
+++ export CONDA_PREFIX_1=/opt/miniconda3
+++ CONDA_PREFIX_1=/opt/miniconda3
+++ export CONDA_EXE=/opt/miniconda3/bin/conda
+++ CONDA_EXE=/opt/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/opt/miniconda3/bin/python
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ pytest --disable-warnings --color=no --tb=no --verbose
+============================= test session starts ==============================
+platform linux -- Python 3.10.16, pytest-8.3.3, pluggy-1.5.0 -- /opt/miniconda3/envs/testbed/bin/python
+cachedir: .pytest_cache
+rootdir: /testbed
+configfile: setup.cfg
+testpaths: tests
+plugins: cov-6.0.0
+collecting ... collected 152 items
+
+tests/test_cli.py::test_list[None-x='a b c'-x=a b c\n] FAILED            [  0%]
+tests/test_cli.py::test_list[simple-x='a b c'-x=a b c\n] FAILED          [  1%]
+tests/test_cli.py::test_list[simple-x='"a b c"'-x="a b c"\n] FAILED      [  1%]
+tests/test_cli.py::test_list[simple-x="'a b c'"-x='a b c'\n] FAILED      [  2%]
+tests/test_cli.py::test_list[json-x='a b c'-{\n  "x": "a b c"\n}\n] FAILED [  3%]
+tests/test_cli.py::test_list[shell-x='a b c'-x='a b c'\n] FAILED         [  3%]
+tests/test_cli.py::test_list[shell-x='"a b c"'-x='"a b c"'\n] FAILED     [  4%]
+tests/test_cli.py::test_list[shell-x="'a b c'"-x=''"'"'a b c'"'"''\n] FAILED [  5%]
+tests/test_cli.py::test_list[shell-x='a\nb\nc'-x='a\nb\nc'\n] FAILED     [  5%]
+tests/test_cli.py::test_list[export-x='a b c'-export x='a b c'\n] FAILED [  6%]
+tests/test_cli.py::test_list_non_existent_file PASSED                    [  7%]
+tests/test_cli.py::test_list_not_a_file PASSED                           [  7%]
+tests/test_cli.py::test_list_no_file PASSED                              [  8%]
+tests/test_cli.py::test_get_existing_value FAILED                        [  9%]
+tests/test_cli.py::test_get_non_existent_value PASSED                    [  9%]
+tests/test_cli.py::test_get_non_existent_file PASSED                     [ 10%]
+tests/test_cli.py::test_get_not_a_file PASSED                            [ 11%]
+tests/test_cli.py::test_unset_existing_value FAILED                      [ 11%]
+tests/test_cli.py::test_unset_non_existent_value PASSED                  [ 12%]
+tests/test_cli.py::test_set_quote_options[always-a-x-a='x'\n] PASSED     [ 13%]
+tests/test_cli.py::test_set_quote_options[never-a-x-a=x\n] PASSED        [ 13%]
+tests/test_cli.py::test_set_quote_options[auto-a-x-a=x\n] PASSED         [ 14%]
+tests/test_cli.py::test_set_quote_options[auto-a-x y-a='x y'\n] PASSED   [ 15%]
+tests/test_cli.py::test_set_quote_options[auto-a-$-a='$'\n] PASSED       [ 15%]
+tests/test_cli.py::test_set_export[dotenv_path0-true-a-x-export a='x'\n] PASSED [ 16%]
+tests/test_cli.py::test_set_export[dotenv_path1-false-a-x-a='x'\n] PASSED [ 17%]
+tests/test_cli.py::test_set_non_existent_file PASSED                     [ 17%]
+tests/test_cli.py::test_set_no_file PASSED                               [ 18%]
+tests/test_cli.py::test_get_default_path FAILED                          [ 19%]
+tests/test_cli.py::test_run FAILED                                       [ 19%]
+tests/test_cli.py::test_run_with_existing_variable FAILED                [ 20%]
+tests/test_cli.py::test_run_with_existing_variable_not_overridden PASSED [ 21%]
+tests/test_cli.py::test_run_with_none_value FAILED                       [ 21%]
+tests/test_cli.py::test_run_with_other_env FAILED                        [ 22%]
+tests/test_cli.py::test_run_without_cmd PASSED                           [ 23%]
+tests/test_cli.py::test_run_with_invalid_cmd PASSED                      [ 23%]
+tests/test_cli.py::test_run_with_version PASSED                          [ 24%]
+tests/test_ipython.py::test_ipython_existing_variable_no_override PASSED [ 25%]
+tests/test_ipython.py::test_ipython_existing_variable_override FAILED    [ 25%]
+tests/test_ipython.py::test_ipython_new_variable FAILED                  [ 26%]
+tests/test_main.py::test_set_key_no_file PASSED                          [ 26%]
+tests/test_main.py::test_set_key[-a--expected0-a=''\n] PASSED            [ 27%]
+tests/test_main.py::test_set_key[-a-b-expected1-a='b'\n] PASSED          [ 28%]
+tests/test_main.py::test_set_key[-a-'b'-expected2-a='\\'b\\''\n] PASSED  [ 28%]
+tests/test_main.py::test_set_key[-a-"b"-expected3-a='"b"'\n] PASSED      [ 29%]
+tests/test_main.py::test_set_key[-a-b'c-expected4-a='b\\'c'\n] PASSED    [ 30%]
+tests/test_main.py::test_set_key[-a-b"c-expected5-a='b"c'\n] PASSED      [ 30%]
+tests/test_main.py::test_set_key[a=b-a-c-expected6-a='c'\n] FAILED       [ 31%]
+tests/test_main.py::test_set_key[a=b\n-a-c-expected7-a='c'\n] FAILED     [ 32%]
+tests/test_main.py::test_set_key[a=b\n\n-a-c-expected8-a='c'\n\n] FAILED [ 32%]
+tests/test_main.py::test_set_key[a=b\nc=d-a-e-expected9-a='e'\nc=d] FAILED [ 33%]
+tests/test_main.py::test_set_key[a=b\nc=d\ne=f-c-g-expected10-a=b\nc='g'\ne=f] FAILED [ 34%]
+tests/test_main.py::test_set_key[a=b\n-c-d-expected11-a=b\nc='d'\n] FAILED [ 34%]
+tests/test_main.py::test_set_key[a=b-c-d-expected12-a=b\nc='d'\n] FAILED [ 35%]
+tests/test_main.py::test_set_key_encoding PASSED                         [ 36%]
+tests/test_main.py::test_set_key_permission_error FAILED                 [ 36%]
+tests/test_main.py::test_get_key_no_file PASSED                          [ 37%]
+tests/test_main.py::test_get_key_not_found PASSED                        [ 38%]
+tests/test_main.py::test_get_key_ok FAILED                               [ 38%]
+tests/test_main.py::test_get_key_encoding FAILED                         [ 39%]
+tests/test_main.py::test_get_key_none FAILED                             [ 40%]
+tests/test_main.py::test_unset_with_value FAILED                         [ 40%]
+tests/test_main.py::test_unset_no_value FAILED                           [ 41%]
+tests/test_main.py::test_unset_encoding FAILED                           [ 42%]
+tests/test_main.py::test_set_key_unauthorized_file FAILED                [ 42%]
+tests/test_main.py::test_unset_non_existent_file PASSED                  [ 43%]
+tests/test_main.py::test_find_dotenv_no_file_raise PASSED                [ 44%]
+tests/test_main.py::test_find_dotenv_no_file_no_raise PASSED             [ 44%]
+tests/test_main.py::test_find_dotenv_found PASSED                        [ 45%]
+tests/test_main.py::test_load_dotenv_existing_file FAILED                [ 46%]
+tests/test_main.py::test_load_dotenv_no_file_verbose PASSED              [ 46%]
+tests/test_main.py::test_load_dotenv_existing_variable_no_override FAILED [ 47%]
+tests/test_main.py::test_load_dotenv_existing_variable_override FAILED   [ 48%]
+tests/test_main.py::test_load_dotenv_redefine_var_used_in_file_no_override FAILED [ 48%]
+tests/test_main.py::test_load_dotenv_redefine_var_used_in_file_with_override FAILED [ 49%]
+tests/test_main.py::test_load_dotenv_string_io_utf_8 FAILED              [ 50%]
+tests/test_main.py::test_load_dotenv_file_stream FAILED                  [ 50%]
+tests/test_main.py::test_load_dotenv_in_current_dir FAILED               [ 51%]
+tests/test_main.py::test_dotenv_values_file FAILED                       [ 51%]
+tests/test_main.py::test_dotenv_values_string_io[env0-a=$b-False-expected0] FAILED [ 52%]
+tests/test_main.py::test_dotenv_values_string_io[env1-a=$b-True-expected1] FAILED [ 53%]
+tests/test_main.py::test_dotenv_values_string_io[env2-a=${b}-False-expected2] FAILED [ 53%]
+tests/test_main.py::test_dotenv_values_string_io[env3-a=${b}-True-expected3] FAILED [ 54%]
+tests/test_main.py::test_dotenv_values_string_io[env4-a=${b:-d}-False-expected4] FAILED [ 55%]
+tests/test_main.py::test_dotenv_values_string_io[env5-a=${b:-d}-True-expected5] FAILED [ 55%]
+tests/test_main.py::test_dotenv_values_string_io[env6-b=c\na=${b}-True-expected6] FAILED [ 56%]
+tests/test_main.py::test_dotenv_values_string_io[env7-a=${b}-True-expected7] FAILED [ 57%]
+tests/test_main.py::test_dotenv_values_string_io[env8-a=${b:-d}-True-expected8] FAILED [ 57%]
+tests/test_main.py::test_dotenv_values_string_io[env9-a="${b}"-True-expected9] FAILED [ 58%]
+tests/test_main.py::test_dotenv_values_string_io[env10-a='${b}'-True-expected10] FAILED [ 59%]
+tests/test_main.py::test_dotenv_values_string_io[env11-a=x${b}y-True-expected11] FAILED [ 59%]
+tests/test_main.py::test_dotenv_values_string_io[env12-a=${a}-True-expected12] FAILED [ 60%]
+tests/test_main.py::test_dotenv_values_string_io[env13-a=${a}-True-expected13] FAILED [ 61%]
+tests/test_main.py::test_dotenv_values_string_io[env14-a=${a:-c}-True-expected14] FAILED [ 61%]
+tests/test_main.py::test_dotenv_values_string_io[env15-a=${a:-c}-True-expected15] FAILED [ 62%]
+tests/test_main.py::test_dotenv_values_string_io[env16-a=${b}${b}-True-expected16] FAILED [ 63%]
+tests/test_main.py::test_dotenv_values_string_io[env17-b=d\na=${b}-True-expected17] FAILED [ 63%]
+tests/test_main.py::test_dotenv_values_string_io[env18-a=b\na=c\nd=${a}-True-expected18] FAILED [ 64%]
+tests/test_main.py::test_dotenv_values_string_io[env19-a=b\nc=${a}\nd=e\nc=${d}-True-expected19] FAILED [ 65%]
+tests/test_main.py::test_dotenv_values_file_stream FAILED                [ 65%]
+tests/test_parser.py::test_parse_stream[-expected0] PASSED               [ 66%]
+tests/test_parser.py::test_parse_stream[a=b-expected1] FAILED            [ 67%]
+tests/test_parser.py::test_parse_stream['a'=b-expected2] FAILED          [ 67%]
+tests/test_parser.py::test_parse_stream[[=b-expected3] FAILED            [ 68%]
+tests/test_parser.py::test_parse_stream[ a = b -expected4] FAILED        [ 69%]
+tests/test_parser.py::test_parse_stream[export a=b-expected5] FAILED     [ 69%]
+tests/test_parser.py::test_parse_stream[ export 'a'=b-expected6] FAILED  [ 70%]
+tests/test_parser.py::test_parse_stream[# a=b-expected7] PASSED          [ 71%]
+tests/test_parser.py::test_parse_stream[a=b#c-expected8] FAILED          [ 71%]
+tests/test_parser.py::test_parse_stream[a=b #c-expected9] FAILED         [ 72%]
+tests/test_parser.py::test_parse_stream[a=b\t#c-expected10] FAILED       [ 73%]
+tests/test_parser.py::test_parse_stream[a=b c-expected11] FAILED         [ 73%]
+tests/test_parser.py::test_parse_stream[a=b\tc-expected12] FAILED        [ 74%]
+tests/test_parser.py::test_parse_stream[a=b  c-expected13] FAILED        [ 75%]
+tests/test_parser.py::test_parse_stream[a=b\xa0 c-expected14] FAILED     [ 75%]
+tests/test_parser.py::test_parse_stream[a=b c -expected15] FAILED        [ 76%]
+tests/test_parser.py::test_parse_stream[a='b c '-expected16] FAILED      [ 76%]
+tests/test_parser.py::test_parse_stream[a="b c "-expected17] FAILED      [ 77%]
+tests/test_parser.py::test_parse_stream[export export_a=1-expected18] FAILED [ 78%]
+tests/test_parser.py::test_parse_stream[export port=8000-expected19] FAILED [ 78%]
+tests/test_parser.py::test_parse_stream[a="b\nc"-expected20] FAILED      [ 79%]
+tests/test_parser.py::test_parse_stream[a='b\nc'-expected21] FAILED      [ 80%]
+tests/test_parser.py::test_parse_stream[a="b\nc"-expected22] FAILED      [ 80%]
+tests/test_parser.py::test_parse_stream[a="b\\nc"-expected23] FAILED     [ 81%]
+tests/test_parser.py::test_parse_stream[a='b\\nc'-expected24] FAILED     [ 82%]
+tests/test_parser.py::test_parse_stream[a="b\\"c"-expected25] FAILED     [ 82%]
+tests/test_parser.py::test_parse_stream[a='b\\'c'-expected26] FAILED     [ 83%]
+tests/test_parser.py::test_parse_stream[a=\xe0-expected27] FAILED        [ 84%]
+tests/test_parser.py::test_parse_stream[a="\xe0"-expected28] FAILED      [ 84%]
+tests/test_parser.py::test_parse_stream[no_value_var-expected29] FAILED  [ 85%]
+tests/test_parser.py::test_parse_stream[a: b-expected30] PASSED          [ 86%]
+tests/test_parser.py::test_parse_stream[a=b\nc=d-expected31] FAILED      [ 86%]
+tests/test_parser.py::test_parse_stream[a=b\rc=d-expected32] FAILED      [ 87%]
+tests/test_parser.py::test_parse_stream[a=b\r\nc=d-expected33] FAILED    [ 88%]
+tests/test_parser.py::test_parse_stream[a=\nb=c-expected34] FAILED       [ 88%]
+tests/test_parser.py::test_parse_stream[\n\n-expected35] PASSED          [ 89%]
+tests/test_parser.py::test_parse_stream[a=b\n\n-expected36] FAILED       [ 90%]
+tests/test_parser.py::test_parse_stream[a=b\n\nc=d-expected37] FAILED    [ 90%]
+tests/test_parser.py::test_parse_stream[a="\nb=c-expected38] FAILED      [ 91%]
+tests/test_parser.py::test_parse_stream[# comment\na="b\nc"\nd=e\n-expected39] FAILED [ 92%]
+tests/test_parser.py::test_parse_stream[a=b\n# comment 1-expected40] FAILED [ 92%]
+tests/test_parser.py::test_parse_stream[# comment 1\n# comment 2-expected41] PASSED [ 93%]
+tests/test_parser.py::test_parse_stream[uglyKey[%$="S3cr3t_P4ssw#rD" #\na=b-expected42] FAILED [ 94%]
+tests/test_utils.py::test_to_cli_string PASSED                           [ 94%]
+tests/test_variables.py::test_parse_variables[-expected0] PASSED         [ 95%]
+tests/test_variables.py::test_parse_variables[a-expected1] PASSED        [ 96%]
+tests/test_variables.py::test_parse_variables[${a}-expected2] PASSED     [ 96%]
+tests/test_variables.py::test_parse_variables[${a:-b}-expected3] PASSED  [ 97%]
+tests/test_variables.py::test_parse_variables[${a}${b}-expected4] PASSED [ 98%]
+tests/test_variables.py::test_parse_variables[a${b}c${d}e-expected5] PASSED [ 98%]
+tests/test_zip_imports.py::test_load_dotenv_gracefully_handles_zip_imports_when_no_env_file PASSED [ 99%]
+tests/test_zip_imports.py::test_load_dotenv_outside_zip_file_when_called_in_zipfile FAILED [100%]
+
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_list[None-x='a b c'-x=a b c\n] - AssertionErro...
+FAILED tests/test_cli.py::test_list[simple-x='a b c'-x=a b c\n] - AssertionEr...
+FAILED tests/test_cli.py::test_list[simple-x='"a b c"'-x="a b c"\n] - assert ...
+FAILED tests/test_cli.py::test_list[simple-x="'a b c'"-x='a b c'\n] - assert ...
+FAILED tests/test_cli.py::test_list[json-x='a b c'-{\n  "x": "a b c"\n}\n] - ...
+FAILED tests/test_cli.py::test_list[shell-x='a b c'-x='a b c'\n] - assert (0,...
+FAILED tests/test_cli.py::test_list[shell-x='"a b c"'-x='"a b c"'\n] - assert...
+FAILED tests/test_cli.py::test_list[shell-x="'a b c'"-x=''"'"'a b c'"'"''\n]
+FAILED tests/test_cli.py::test_list[shell-x='a\nb\nc'-x='a\nb\nc'\n] - assert...
+FAILED tests/test_cli.py::test_list[export-x='a b c'-export x='a b c'\n] - as...
+FAILED tests/test_cli.py::test_get_existing_value - AssertionError: assert (1...
+FAILED tests/test_cli.py::test_unset_existing_value - AssertionError: assert ...
+FAILED tests/test_cli.py::test_get_default_path - sh.ErrorReturnCode_1: 
+FAILED tests/test_cli.py::test_run - sh.ErrorReturnCode_1: 
+FAILED tests/test_cli.py::test_run_with_existing_variable - AssertionError: a...
+FAILED tests/test_cli.py::test_run_with_none_value - sh.ErrorReturnCode_1: 
+FAILED tests/test_cli.py::test_run_with_other_env - sh.ErrorReturnCode_1: 
+FAILED tests/test_ipython.py::test_ipython_existing_variable_override - Asser...
+FAILED tests/test_ipython.py::test_ipython_new_variable - AssertionError: ass...
+FAILED tests/test_main.py::test_set_key[a=b-a-c-expected6-a='c'\n] - assert "...
+FAILED tests/test_main.py::test_set_key[a=b\n-a-c-expected7-a='c'\n] - assert...
+FAILED tests/test_main.py::test_set_key[a=b\n\n-a-c-expected8-a='c'\n\n] - as...
+FAILED tests/test_main.py::test_set_key[a=b\nc=d-a-e-expected9-a='e'\nc=d] - ...
+FAILED tests/test_main.py::test_set_key[a=b\nc=d\ne=f-c-g-expected10-a=b\nc='g'\ne=f]
+FAILED tests/test_main.py::test_set_key[a=b\n-c-d-expected11-a=b\nc='d'\n] - ...
+FAILED tests/test_main.py::test_set_key[a=b-c-d-expected12-a=b\nc='d'\n] - As...
+FAILED tests/test_main.py::test_set_key_permission_error - Failed: DID NOT RA...
+FAILED tests/test_main.py::test_get_key_ok - AssertionError: assert None == '...
+FAILED tests/test_main.py::test_get_key_encoding - AssertionError: assert Non...
+FAILED tests/test_main.py::test_get_key_none - AssertionError: Expected 'warn...
+FAILED tests/test_main.py::test_unset_with_value - AssertionError: assert (No...
+FAILED tests/test_main.py::test_unset_no_value - AssertionError: assert (None...
+FAILED tests/test_main.py::test_unset_encoding - AssertionError: assert (None...
+FAILED tests/test_main.py::test_set_key_unauthorized_file - Failed: DID NOT R...
+FAILED tests/test_main.py::test_load_dotenv_existing_file - assert False is True
+FAILED tests/test_main.py::test_load_dotenv_existing_variable_no_override - a...
+FAILED tests/test_main.py::test_load_dotenv_existing_variable_override - asse...
+FAILED tests/test_main.py::test_load_dotenv_redefine_var_used_in_file_no_override
+FAILED tests/test_main.py::test_load_dotenv_redefine_var_used_in_file_with_override
+FAILED tests/test_main.py::test_load_dotenv_string_io_utf_8 - assert False is...
+FAILED tests/test_main.py::test_load_dotenv_file_stream - assert False is True
+FAILED tests/test_main.py::test_load_dotenv_in_current_dir - sh.ErrorReturnCo...
+FAILED tests/test_main.py::test_dotenv_values_file - AssertionError: assert O...
+FAILED tests/test_main.py::test_dotenv_values_string_io[env0-a=$b-False-expected0]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env1-a=$b-True-expected1]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env2-a=${b}-False-expected2]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env3-a=${b}-True-expected3]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env4-a=${b:-d}-False-expected4]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env5-a=${b:-d}-True-expected5]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env6-b=c\na=${b}-True-expected6]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env7-a=${b}-True-expected7]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env8-a=${b:-d}-True-expected8]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env9-a="${b}"-True-expected9]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env10-a='${b}'-True-expected10]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env11-a=x${b}y-True-expected11]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env12-a=${a}-True-expected12]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env13-a=${a}-True-expected13]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env14-a=${a:-c}-True-expected14]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env15-a=${a:-c}-True-expected15]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env16-a=${b}${b}-True-expected16]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env17-b=d\na=${b}-True-expected17]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env18-a=b\na=c\nd=${a}-True-expected18]
+FAILED tests/test_main.py::test_dotenv_values_string_io[env19-a=b\nc=${a}\nd=e\nc=${d}-True-expected19]
+FAILED tests/test_main.py::test_dotenv_values_file_stream - AssertionError: a...
+FAILED tests/test_parser.py::test_parse_stream[a=b-expected1] - AssertionErro...
+FAILED tests/test_parser.py::test_parse_stream['a'=b-expected2] - assert [Bin...
+FAILED tests/test_parser.py::test_parse_stream[[=b-expected3] - AssertionErro...
+FAILED tests/test_parser.py::test_parse_stream[ a = b -expected4] - Assertion...
+FAILED tests/test_parser.py::test_parse_stream[export a=b-expected5] - Assert...
+FAILED tests/test_parser.py::test_parse_stream[ export 'a'=b-expected6] - ass...
+FAILED tests/test_parser.py::test_parse_stream[a=b#c-expected8] - AssertionEr...
+FAILED tests/test_parser.py::test_parse_stream[a=b #c-expected9] - AssertionE...
+FAILED tests/test_parser.py::test_parse_stream[a=b\t#c-expected10] - Assertio...
+FAILED tests/test_parser.py::test_parse_stream[a=b c-expected11] - AssertionE...
+FAILED tests/test_parser.py::test_parse_stream[a=b\tc-expected12] - Assertion...
+FAILED tests/test_parser.py::test_parse_stream[a=b  c-expected13] - Assertion...
+FAILED tests/test_parser.py::test_parse_stream[a=b\xa0 c-expected14] - Assert...
+FAILED tests/test_parser.py::test_parse_stream[a=b c -expected15] - Assertion...
+FAILED tests/test_parser.py::test_parse_stream[a='b c '-expected16] - assert ...
+FAILED tests/test_parser.py::test_parse_stream[a="b c "-expected17] - assert ...
+FAILED tests/test_parser.py::test_parse_stream[export export_a=1-expected18]
+FAILED tests/test_parser.py::test_parse_stream[export port=8000-expected19]
+FAILED tests/test_parser.py::test_parse_stream[a="b\nc"-expected20] - assert ...
+FAILED tests/test_parser.py::test_parse_stream[a='b\nc'-expected21] - assert ...
+FAILED tests/test_parser.py::test_parse_stream[a="b\nc"-expected22] - assert ...
+FAILED tests/test_parser.py::test_parse_stream[a="b\\nc"-expected23] - assert...
+FAILED tests/test_parser.py::test_parse_stream[a='b\\nc'-expected24] - assert...
+FAILED tests/test_parser.py::test_parse_stream[a="b\\"c"-expected25] - assert...
+FAILED tests/test_parser.py::test_parse_stream[a='b\\'c'-expected26] - assert...
+FAILED tests/test_parser.py::test_parse_stream[a=\xe0-expected27] - Assertion...
+FAILED tests/test_parser.py::test_parse_stream[a="\xe0"-expected28] - assert ...
+FAILED tests/test_parser.py::test_parse_stream[no_value_var-expected29] - Ass...
+FAILED tests/test_parser.py::test_parse_stream[a=b\nc=d-expected31] - Asserti...
+FAILED tests/test_parser.py::test_parse_stream[a=b\rc=d-expected32] - Asserti...
+FAILED tests/test_parser.py::test_parse_stream[a=b\r\nc=d-expected33] - Asser...
+FAILED tests/test_parser.py::test_parse_stream[a=\nb=c-expected34] - Assertio...
+FAILED tests/test_parser.py::test_parse_stream[a=b\n\n-expected36] - Assertio...
+FAILED tests/test_parser.py::test_parse_stream[a=b\n\nc=d-expected37] - Asser...
+FAILED tests/test_parser.py::test_parse_stream[a="\nb=c-expected38] - assert ...
+FAILED tests/test_parser.py::test_parse_stream[# comment\na="b\nc"\nd=e\n-expected39]
+FAILED tests/test_parser.py::test_parse_stream[a=b\n# comment 1-expected40]
+FAILED tests/test_parser.py::test_parse_stream[uglyKey[%$="S3cr3t_P4ssw#rD" #\na=b-expected42]
+FAILED tests/test_zip_imports.py::test_load_dotenv_outside_zip_file_when_called_in_zipfile
+======================== 103 failed, 49 passed in 2.30s ========================
++ : '>>>>> End Test Output'

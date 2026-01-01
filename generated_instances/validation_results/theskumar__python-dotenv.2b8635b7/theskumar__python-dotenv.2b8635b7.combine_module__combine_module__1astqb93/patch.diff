@@ -1,0 +1,123 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..cdf09f6 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -23,13 +23,7 @@ logger = logging.getLogger(__name__)
+ 
+ 
+ def with_warn_for_invalid_lines(mappings: Iterator[Binding]) -> Iterator[Binding]:
+-    for mapping in mappings:
+-        if mapping.error:
+-            logger.warning(
+-                "Python-dotenv could not parse statement starting at line %s",
+-                mapping.original.line,
+-            )
+-        yield mapping
++    pass
+ 
+ 
+ class DotEnv:
+@@ -204,29 +198,29 @@ def unset_key(
+     quote_mode: str = "always",
+     encoding: Optional[str] = "utf-8",
+ ) -> Tuple[Optional[bool], str]:
++    with rewrite(dotenv_path, encoding=encoding) as (source, dest):
++        for mapping in with_warn_for_invalid_lines(parse_stream(source)):
++            if mapping.key == key_to_unset:
++                removed = True
++            else:
++                dest.write(mapping.original.string)
+     """
+     Removes a given key from the given `.env` file.
+ 
+     If the .env path given doesn't exist, fails.
+     If the given key doesn't exist in the .env, fails.
+     """
+-    if not os.path.exists(dotenv_path):
+-        logger.warning("Can't delete from %s - it doesn't exist.", dotenv_path)
+-        return None, key_to_unset
+ 
+     removed = False
+-    with rewrite(dotenv_path, encoding=encoding) as (source, dest):
+-        for mapping in with_warn_for_invalid_lines(parse_stream(source)):
+-            if mapping.key == key_to_unset:
+-                removed = True
+-            else:
+-                dest.write(mapping.original.string)
+ 
+     if not removed:
+         logger.warning("Key %s not removed from %s - key doesn't exist.", key_to_unset, dotenv_path)
+         return None, key_to_unset
+ 
+     return removed, key_to_unset
++    if not os.path.exists(dotenv_path):
++        logger.warning("Can't delete from %s - it doesn't exist.", dotenv_path)
++        return None, key_to_unset
+ 
+ 
+ def resolve_variables(
+diff --git a/src/dotenv/parser.py b/src/dotenv/parser.py
+index 735f14a..9e4e05d 100644
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -81,7 +81,7 @@ class Reader:
+         return self.string[self.position.chars:self.position.chars + count]
+ 
+     def read(self, count: int) -> str:
+-        result = self.string[self.position.chars:self.position.chars + count]
++        result = self.string[self.position.chars:count + self.position.chars]
+         if len(result) < count:
+             raise Error("read: End of string")
+         self.position.advance(result)
+@@ -107,9 +107,9 @@ def parse_key(reader: Reader) -> Optional[str]:
+     if char == "#":
+         return None
+     elif char == "'":
+-        (key,) = reader.read_regex(_single_quoted_key)
+-    else:
+         (key,) = reader.read_regex(_unquoted_key)
++    else:
++        (key,) = reader.read_regex(_single_quoted_key)
+     return key
+ 
+ 
+@@ -134,39 +134,6 @@ def parse_value(reader: Reader) -> str:
+ 
+ def parse_binding(reader: Reader) -> Binding:
+     reader.set_mark()
+-    try:
+-        reader.read_regex(_multiline_whitespace)
+-        if not reader.has_next():
+-            return Binding(
+-                key=None,
+-                value=None,
+-                original=reader.get_marked(),
+-                error=False,
+-            )
+-        reader.read_regex(_export)
+-        key = parse_key(reader)
+-        reader.read_regex(_whitespace)
+-        if reader.peek(1) == "=":
+-            reader.read_regex(_equal_sign)
+-            value: Optional[str] = parse_value(reader)
+-        else:
+-            value = None
+-        reader.read_regex(_comment)
+-        reader.read_regex(_end_of_line)
+-        return Binding(
+-            key=key,
+-            value=value,
+-            original=reader.get_marked(),
+-            error=False,
+-        )
+-    except Error:
+-        reader.read_regex(_rest_of_line)
+-        return Binding(
+-            key=None,
+-            value=None,
+-            original=reader.get_marked(),
+-            error=True,
+-        )
+ 
+ 
+ def parse_stream(stream: IO[str]) -> Iterator[Binding]:

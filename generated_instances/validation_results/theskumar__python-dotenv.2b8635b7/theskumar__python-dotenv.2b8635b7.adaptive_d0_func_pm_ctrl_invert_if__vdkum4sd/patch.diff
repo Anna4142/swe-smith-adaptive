@@ -1,0 +1,16 @@
+diff --git a/src/dotenv/parser.py b/src/dotenv/parser.py
+index 735f14a..5223c2a 100644
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -127,9 +127,9 @@ def parse_value(reader: Reader) -> str:
+         (value,) = reader.read_regex(_double_quoted_value)
+         return decode_escapes(_double_quote_escapes, value)
+     elif char in (u"", u"\n", u"\r"):
+-        return u""
+-    else:
+         return parse_unquoted_value(reader)
++    else:
++        return u""
+ 
+ 
+ def parse_binding(reader: Reader) -> Binding:

@@ -1,0 +1,16 @@
+diff --git a/src/dotenv/cli.py b/src/dotenv/cli.py
+index 33ae148..04efac7 100644
+--- a/src/dotenv/cli.py
++++ b/src/dotenv/cli.py
+@@ -146,11 +146,6 @@ def unset(ctx: click.Context, key: Any) -> None:
+ def run(ctx: click.Context, override: bool, commandline: List[str]) -> None:
+     """Run command with environment variables present."""
+     file = ctx.obj['FILE']
+-    if not os.path.isfile(file):
+-        raise click.BadParameter(
+-            f'Invalid value for \'-f\' "{file}" does not exist.',
+-            ctx=ctx
+-        )
+     dotenv_as_dict = {
+         k: v
+         for (k, v) in dotenv_values(file).items()

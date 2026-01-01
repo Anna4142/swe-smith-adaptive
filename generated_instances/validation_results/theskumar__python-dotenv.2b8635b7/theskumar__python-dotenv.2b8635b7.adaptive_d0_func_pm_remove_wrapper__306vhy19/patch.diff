@@ -1,0 +1,19 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..e34dbd2 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -134,14 +134,6 @@ def rewrite(
+ ) -> Iterator[Tuple[IO[str], IO[str]]]:
+     pathlib.Path(path).touch()
+ 
+-    with tempfile.NamedTemporaryFile(mode="w", encoding=encoding, delete=False) as dest:
+-        error = None
+-        try:
+-            with open(path, encoding=encoding) as source:
+-                yield (source, dest)
+-        except BaseException as err:
+-            error = err
+-
+     if error is None:
+         shutil.move(dest.name, path)
+     else:

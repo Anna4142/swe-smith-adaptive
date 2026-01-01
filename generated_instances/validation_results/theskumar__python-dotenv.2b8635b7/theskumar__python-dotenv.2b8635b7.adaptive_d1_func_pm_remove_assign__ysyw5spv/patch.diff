@@ -1,0 +1,13 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..860bbb1 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -345,7 +345,7 @@ def load_dotenv(
+     to this function as `dotenv_path`.
+     """
+     if dotenv_path is None and stream is None:
+-        dotenv_path = find_dotenv()
++        pass
+ 
+     dotenv = DotEnv(
+         dotenv_path=dotenv_path,

@@ -1,0 +1,13 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..23b5242 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -381,8 +381,6 @@ def dotenv_values(
+     If both `dotenv_path` and `stream` are `None`, `find_dotenv()` is used to find the
+     .env file.
+     """
+-    if dotenv_path is None and stream is None:
+-        dotenv_path = find_dotenv()
+ 
+     return DotEnv(
+         dotenv_path=dotenv_path,

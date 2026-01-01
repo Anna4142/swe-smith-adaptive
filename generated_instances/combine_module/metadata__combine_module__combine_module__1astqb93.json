@@ -1,0 +1,10 @@
+{
+    "patch_files": [
+        "bug__adaptive_d0_func_pm_ctrl_invert_if__t0wvlqb2",
+        "bug__adaptive_d0_func_pm_remove_wrapper__5spvg35f",
+        "bug__adaptive_d0_func_pm_op_swap__fco2cm89",
+        "bug__adaptive_d0_func_pm_ctrl_shuffle__85j6hg3x",
+        "bug__adaptive_d0_func_pm_remove_loop__rsewdckt"
+    ],
+    "num_patch_files": 5
+}

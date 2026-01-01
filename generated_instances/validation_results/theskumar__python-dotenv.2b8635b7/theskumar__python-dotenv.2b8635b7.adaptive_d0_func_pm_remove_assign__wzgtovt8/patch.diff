@@ -1,0 +1,13 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..70a7277 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -75,7 +75,7 @@ class DotEnv:
+         if self.interpolate:
+             self._dict = OrderedDict(resolve_variables(raw_values, override=self.override))
+         else:
+-            self._dict = OrderedDict(raw_values)
++            pass
+ 
+         return self._dict
+ 

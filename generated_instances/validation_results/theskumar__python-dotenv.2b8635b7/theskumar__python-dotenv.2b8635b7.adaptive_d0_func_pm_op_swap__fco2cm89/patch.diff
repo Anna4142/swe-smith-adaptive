@@ -1,0 +1,13 @@
+diff --git a/src/dotenv/parser.py b/src/dotenv/parser.py
+index 735f14a..4bb6e7c 100644
+--- a/src/dotenv/parser.py
++++ b/src/dotenv/parser.py
+@@ -81,7 +81,7 @@ class Reader:
+         return self.string[self.position.chars:self.position.chars + count]
+ 
+     def read(self, count: int) -> str:
+-        result = self.string[self.position.chars:self.position.chars + count]
++        result = self.string[self.position.chars:count + self.position.chars]
+         if len(result) < count:
+             raise Error("read: End of string")
+         self.position.advance(result)

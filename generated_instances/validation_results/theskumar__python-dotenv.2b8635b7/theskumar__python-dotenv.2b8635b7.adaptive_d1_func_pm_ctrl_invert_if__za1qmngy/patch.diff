@@ -1,0 +1,21 @@
+diff --git a/src/dotenv/main.py b/src/dotenv/main.py
+index 052de05..338cc14 100644
+--- a/src/dotenv/main.py
++++ b/src/dotenv/main.py
+@@ -56,14 +56,14 @@ class DotEnv:
+             with open(self.dotenv_path, encoding=self.encoding) as stream:
+                 yield stream
+         elif self.stream is not None:
+-            yield self.stream
+-        else:
+             if self.verbose:
+                 logger.info(
+                     "Python-dotenv could not find configuration file %s.",
+                     self.dotenv_path or '.env',
+                 )
+             yield io.StringIO('')
++        else:
++            yield self.stream
+ 
+     def dict(self) -> Dict[str, Optional[str]]:
+         """Return dotenv as dict"""

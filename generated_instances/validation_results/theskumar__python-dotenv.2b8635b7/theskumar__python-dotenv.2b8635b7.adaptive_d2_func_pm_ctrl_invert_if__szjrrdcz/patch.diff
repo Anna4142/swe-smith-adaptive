@@ -1,0 +1,22 @@
+diff --git a/src/dotenv/cli.py b/src/dotenv/cli.py
+index 33ae148..7d2b673 100644
+--- a/src/dotenv/cli.py
++++ b/src/dotenv/cli.py
+@@ -77,8 +77,6 @@ def list(ctx: click.Context, format: bool) -> None:
+         values = dotenv_values(stream=stream)
+ 
+     if format == 'json':
+-        click.echo(json.dumps(values, indent=2, sort_keys=True))
+-    else:
+         prefix = 'export ' if format == 'export' else ''
+         for k in sorted(values):
+             v = values[k]
+@@ -86,6 +84,8 @@ def list(ctx: click.Context, format: bool) -> None:
+                 if format in ('export', 'shell'):
+                     v = shlex.quote(v)
+                 click.echo(f'{prefix}{k}={v}')
++    else:
++        click.echo(json.dumps(values, indent=2, sort_keys=True))
+ 
+ 
+ @cli.command()

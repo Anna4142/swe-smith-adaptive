@@ -1,0 +1,14 @@
+diff --git a/src/dotenv/cli.py b/src/dotenv/cli.py
+index 33ae148..c098826 100644
+--- a/src/dotenv/cli.py
++++ b/src/dotenv/cli.py
+@@ -73,9 +73,6 @@ def list(ctx: click.Context, format: bool) -> None:
+     """Display all the stored key/value."""
+     file = ctx.obj['FILE']
+ 
+-    with stream_file(file) as stream:
+-        values = dotenv_values(stream=stream)
+-
+     if format == 'json':
+         click.echo(json.dumps(values, indent=2, sort_keys=True))
+     else:
