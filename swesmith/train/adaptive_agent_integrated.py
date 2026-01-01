@@ -849,7 +849,7 @@ def run_adaptive_test(
         controller.update()
         params = controller.get_snapshot()
         bugs_at_level = controller.get_num_bugs_to_generate(bugs_per_level)
-        print(f"Level {lvl}: mutations={params.num_mutations}, "
+        print(f"Level {lvl}: {controller}, "
               f"bugs_to_generate={bugs_at_level}, "
               f"patches_to_combine={params.num_patches_to_combine}")
     print(f"{'='*60}\n")

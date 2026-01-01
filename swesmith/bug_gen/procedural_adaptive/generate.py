@@ -135,9 +135,8 @@ def main(
     params = controller.get_snapshot()
     
     print(f"[bold]Difficulty Level {difficulty_level} (RLVE Controller)[/bold]")
-    print(f"  Mutations: {params.num_mutations}")
     print(f"  Patches to combine: {params.num_patches_to_combine}")
-    print(f"  [RLVE equations applied {difficulty_level}x]")
+    print(f"  [Level {difficulty_level}]")
     print("-" * 70)
     
     # Clone repo to repos/ directory to keep root clean

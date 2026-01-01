@@ -1,7 +1,7 @@
 """
 Combine Adaptive Same Module - Combine bugs from same module using parameter controller rules.
 
-Uses combine/same_module.py logic but scales num_patches based on parameter controller's num_mutations.
+Uses combine/same_module.py logic but scales num_patches based on parameter controller.
 """
 
 import argparse
@@ -29,7 +29,7 @@ def combine_same_module_with_controller(
     
     Args:
         bug_gen_dir: Path to bug_gen directory
-        difficulty_level: Difficulty level (determines num_mutations via controller)
+        difficulty_level: Difficulty level (determines num_patches via controller)
         controller: SWESmithParameterController instance (optional, will create if not provided)
         depth: Depth of module to combine from
         limit_per_module: Max combined bugs per module
@@ -47,8 +47,7 @@ def combine_same_module_with_controller(
     params = controller.get_snapshot()
     
     print(f"[Level {difficulty_level}]: Combining {num_patches} patches per module")
-    print(f"  Controller params: mutations={params.num_mutations}, "
-          f"formula={controller.patch_combination_formula}")
+    print(f"  Controller: {controller}")
     
     # Ensure task instances file exists (needed by combine_same_module)
     # If it doesn't exist, create a minimal one from validation logs
