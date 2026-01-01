@@ -646,20 +646,30 @@ The following parameters can be adjusted to customize the adaptive curriculum ge
 
 | Parameter | Type | Description | Default | Impact |
 |-----------|------|-------------|---------|--------|
-| `repo` | string | Repository name | **Required** | Target repository for bug generation |
-| `--max_bugs` | int | Maximum bugs to generate | **Required** | Total number of bugs to create |
-| `--difficulty_level` | int | RLVE difficulty level (0-3+) | `0` | **Higher** = harder bugs (more mutations, higher complexity) |
-| `--seed` | int | Random seed for reproducibility | `42` | Controls which modifiers are selected |
-| `--interleave` | bool | Randomize modifier order | `False` | Affects modifier selection order |
+| `repo` | string | Repository name (e.g., `theskumar__python-dotenv.2b8635b7`) | **Required** | Target repository for bug generation |
+| `--max_bugs` | int | Maximum bugs to generate per modifier | `-1` (all) | Total number of bugs to create |
+| `--difficulty_level` | int | RLVE difficulty level (0-3) | `0` | 0=EASY, 1=MEDIUM, 2=HARD, 3=EXPERT |
+| `--seed` | int | Random seed for reproducibility | `24` | Controls which modifiers are selected |
+| `--interleave` | flag | Randomize modifier order | `False` | Affects modifier selection order |
+| `--non_overlapping` | flag | Each function used only once | `False` | **Critical** for patch combination |
 
 #### Parameter Controller (Internal, but Customizable)
 
-The `SWESmithParameterController` uses these scaling equations (can be modified in code):
+The `SWESmithParameterController` controls **one main parameter**: `num_patches_to_combine`
 
-| Parameter | Scaling Type | Formula | Impact |
-|-----------|--------------|---------|--------|
-| `num_mutations` | Linear | `min(N + 1, 5)` | Controls number of mutations per bug |
-| `num_patches_to_combine` | Configurable | `num_mutations + 1` (default) | Number of patches to combine |
+| Parameter | Description | Formula (NO CAP) |
+|-----------|-------------|------------------|
+| `num_patches_to_combine` | Number of non-overlapping patches to combine | Based on formula (default: `level + 2`) |
+
+**Available formulas** (set via `patch_combination_formula`):
+
+| Formula | Equation | Level 0→5 Progression |
+|---------|----------|----------------------|
+| `linear` (default) | `level + 2` | 2, 3, 4, 5, 6, 7 |
+| `exponential` | `int(2 * 1.5^level)` | 2, 3, 4, 6, 10, 15 |
+| `polynomial` | `int(2 + level*0.5 + level^1.2)` | 2, 3, 5, 7, 9, 11 |
+| `logarithmic` | `int(2 + log(1 + level*2))` | 2, 3, 3, 3, 4, 4 |
+| `sqrt` | `int(2 + sqrt(level)*2)` | 2, 4, 4, 5, 6, 6 |
 
 **To customize scaling**: Edit `swesmith/bug_gen/procedural_adaptive/parameter_controller.py`
 
