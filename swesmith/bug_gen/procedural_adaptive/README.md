@@ -165,10 +165,10 @@ The adaptive procedural bug generation uses a **pre-generation approach** for ef
 #### Phase 1: Pre-Generation (Once at Start)
 
 1. **Generate All Unique Procedural Modifications**:
-   - At the start, the system generates a large pool (50+ bugs) of **all possible unique procedural modifications** from the [base procedural module](../procedural/)
+   - At the start, the system generates **all possible unique procedural modifications** from the [base procedural module](../procedural/)
+   - Pool size depends on available procedural bug generation methods (modifiers × compatible functions)
    - Uses **non-overlapping mode** to ensure each function is used only once (enables safe combination later)
-   - All bugs are generated at base level (level 0) with parameters controlled by the `SWESmithParameterController`
-   - The pool size is calculated based on the maximum number of patches that will be combined at the highest level
+   - All bugs are generated at base level (level 0)
    - **Goal**: Create a comprehensive pool of unique, non-overlapping bugs that can be combined in various ways
 
 2. **Validate All Bugs Once**:
@@ -231,9 +231,9 @@ At each difficulty level, the system follows this workflow:
 
 ```
 START: Pre-Generation Phase
-├─ Generate 50+ unique non-overlapping bugs (all procedural modifiers)
-├─ Validate all 50+ bugs in parallel Docker containers
-└─ Create validated pool (e.g., 45 validated bugs)
+├─ Generate all unique non-overlapping bugs (all procedural modifiers)
+├─ Validate all bugs in parallel Docker containers
+└─ Create validated pool (depends on repo size and available modifiers)
 
 Level 0:
 ├─ Select 3 bugs from validated pool (pool: 45 → 42 remaining)
