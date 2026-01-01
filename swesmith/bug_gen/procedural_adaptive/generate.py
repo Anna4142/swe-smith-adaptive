@@ -179,7 +179,7 @@ def main(
     print(f"Found {len(entities)} entities in {repo}.")
     
     # Use all entities (no complexity filtering)
-        candidates = [e for e in entities if Path(e.file_path).suffix in MAP_EXT_TO_MODIFIERS]
+    candidates = [e for e in entities if Path(e.file_path).suffix in MAP_EXT_TO_MODIFIERS]
     
     print(f"Using {len(candidates)} candidates (no complexity filtering).")
     
