@@ -34,7 +34,6 @@ SWE-smith is a toolkit for training [SWE-agents](https://github.com/SWE-agent/SW
 
 **RLVE-style adaptive bug generation** that automatically scales difficulty based on agent performance. This feature generates a curriculum of progressively harder bugs that adapts to an agent's learning progress, perfect for:
 - **Training SWE-agents** with rejection sampling fine-tuning (RSFT)
-- **Reinforcement Learning from Adaptive Supervision (RLAS)** in RLVE framework
 - **Curriculum learning** where difficulty scales automatically based on agent performance
 
 👉 **[📖 Full Documentation: Adaptive Procedural Bug Generation](swesmith/bug_gen/procedural_adaptive/README.md)**
