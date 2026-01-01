@@ -282,19 +282,50 @@ The system advances to the next difficulty level when:
 
 ## Installation
 
-This module is part of SWE-smith. Follow the [official SWE-smith installation guide](https://swesmith.com/getting_started/installation/).
+### Requirements
+
+- **Python**: 3.10+ (required by SWE-smith)
+- **Docker**: Required for validation and running SWE-agent
+- **OS**: Ubuntu 22.04 recommended (Windows/MacOS not officially supported by SWE-smith)
+
+### Setup Steps
 
 ```bash
-# Install SWE-smith
-git clone https://github.com/SWE-bench/SWE-smith.git
-cd SWE-smith
+# 1. Clone this repository
+git clone https://github.com/Anna4142/swe-smith-adaptive.git
+cd swe-smith-adaptive
+git checkout adaptive-feature
+
+# 2. Install SWE-smith
 pip install -e .
 
-# Ensure Docker is running (required for validation)
+# 3. Install additional dependencies
+pip install rich tqdm
+
+# 4. Verify Docker is running
 docker --version
+
+# 5. Build Docker image for your target repo (REQUIRED before running)
+python -m swesmith.harness.build_docker \
+    --repo theskumar__python-dotenv.2b8635b7
+
+# 6. (Optional) Set API key for real SWE-agent
+export OPENROUTER_API_KEY="your-key-here"
 ```
 
-No additional installation is required beyond the base SWE-smith setup.
+### Pre-built Docker Images
+
+The adaptive loop requires Docker images for the target repository. If you get "Docker image not found" errors:
+
+```bash
+# Build image for a specific repo
+python -m swesmith.harness.build_docker --repo OWNER__REPO.COMMIT_HASH
+
+# Example:
+python -m swesmith.harness.build_docker --repo theskumar__python-dotenv.2b8635b7
+```
+
+For more details, see the [official SWE-smith installation guide](https://swesmith.com/getting_started/installation/).
 
 ## Usage
 
