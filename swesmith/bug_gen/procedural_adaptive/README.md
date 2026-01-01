@@ -73,10 +73,7 @@ ls logs/run_validation/theskumar__python-dotenv.2b8635b7/
 
 **The primary goal is to generate a curriculum** of progressively harder bugs that adapts to an agent's learning progress. This curriculum can be used for:
 - **Training SWE-agents** with rejection sampling fine-tuning (RSFT)
-- **Reinforcement Learning from Adaptive Supervision (RLAS)** in RLVE framework
 - **Curriculum learning** where difficulty scales automatically based on agent performance
-
-The system is designed to make it **easy to add a real learning signal** for RLAS in RLVE, replacing the mock agent with actual agent performance metrics.
 
 ## Overview
 
@@ -85,9 +82,8 @@ The adaptive procedural method generates bugs with **automatically scaling diffi
 ### Research Background
 
 This implementation follows the **RLVE (Reinforcement Learning in Virtual Environments)** framework:
-- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2402.03300) (or search for "RLVE reinforcement learning curriculum")
+- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2402.03300)
 - **RLVE Gym**: Pattern for parameter controllers with `update()` and `get_parameter_list()` methods
-- **Adaptive Procedural Task Generation**: Based on "Adaptive Procedural Task Generation for Hard-Exploration Problems" ([arXiv:2007.00350](https://arxiv.org/abs/2007.00350))
 
 ### Key Features
 
@@ -630,8 +626,8 @@ The adaptive loop follows these steps:
    └─ **Mock**: Simulates agent with configurable solve rate (for testing)
    └─ **Real**: SWE-agent runs in Docker container with bugs pre-applied
    └─ **OpenRouter**: Cloud-based inference via OpenRouter API
-   └─ **SGLang**: Local inference using SGLang server (as in RLVE)
-   └─ Returns solve rate (real learning signal for RLAS)
+   └─ **SGLang**: Local inference using SGLang server
+   └─ Returns solve rate
 
 6. Check Advancement
    └─ If solve_rate >= threshold:
@@ -759,41 +755,6 @@ The adaptive procedural method is designed to work seamlessly with SWE-agent for
 - Optimize batch processing for large-scale training
 - Monitor resource usage and adjust worker counts accordingly
 - Consider fine-tuning models on the generated curriculum for better performance
-
-### Adding Real Learning Signal for RLAS in RLVE
-
-The purpose of this system is to **generate a curriculum** and make it easy to add a **real learning signal** for Reinforcement Learning from Adaptive Supervision (RLAS) in RLVE.
-
-**Current State**: Uses mock agent (`step5_mock_agent_solve`) to demonstrate functionality.
-
-**To Add Real Learning Signal**:
-
-1. **Replace mock with real agent** (see "Replacing Mock Agent with Real Agent" above)
-2. **Extract learning signal** from agent trajectories:
-   ```python
-   def extract_learning_signal(trajectory_path: Path) -> dict:
-       """Extract learning signal from SWE-agent trajectory"""
-       with open(trajectory_path) as f:
-           traj = json.load(f)
-       
-       return {
-           "solved": traj.get("solved", False),
-           "num_steps": len(traj.get("actions", [])),
-           "reward": 1.0 if traj.get("solved") else 0.0,
-           "difficulty_level": traj.get("metadata", {}).get("difficulty_level", 0)
-       }
-   ```
-
-3. **Use learning signal for RLAS**:
-   - Solve rate → advancement decision
-   - Number of steps → efficiency metric
-   - Reward (solved/not solved) → RL reward signal
-   - Difficulty level → curriculum progression
-
-4. **Integrate with RLVE framework**:
-   - Use `SWESmithParameterController` as RLVE parameter controller
-   - Feed learning signals to RLVE's RLAS algorithm
-   - Curriculum adapts based on agent performance
 
 ### Example Training Workflow
 
@@ -1145,8 +1106,7 @@ pytest tests/bug_gen/procedural_adaptive/ --cov=swesmith.bug_gen.procedural_adap
 
 ### Research Papers
 
-- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2402.03300) (or search arXiv for "RLVE reinforcement learning")
-- **Adaptive Procedural Task Generation**: [Adaptive Procedural Task Generation for Hard-Exploration Problems](https://arxiv.org/abs/2007.00350) (Kuan Fang et al.)
+- **RLVE Paper**: [RLVE: Scaling Up Reinforcement Learning for Language Models with Adaptive Verifiable Environments](https://arxiv.org/abs/2402.03300)
 - **SWE-smith Paper**: [SWE-smith: Scaling Data for Software Engineering Agents](https://arxiv.org/abs/...) (if available)
 
 ### Documentation
