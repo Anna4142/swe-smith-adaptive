@@ -140,24 +140,13 @@ controller = SWESmithParameterController(patch_combination_formula="exponential"
 
 All formulas have **NO CAP** - difficulty scales indefinitely:
 
-1. **`linear`** (default): `num_patches = level + 2`
-   - Level 0: 2 patches → Level 5: 7 patches → Level 10: 12 patches...
-
-2. **`exponential`**: `num_patches = int(2 * (1.5 ** level))`
-   - Level 0: 2 patches → Level 5: 15 patches → Level 10: 115 patches...
-
-3. **`polynomial`**: `num_patches = int(2 + level * 0.5 + (level ** 1.2))`
-   - Level 0: 2 patches → Level 5: 11 patches → Level 10: 24 patches...
-
-4. **`logarithmic`**: `num_patches = int(2 + log(1 + level * 2))`
-   - Level 0: 2 patches → Level 5: 4 patches → Level 10: 5 patches...
-   - Slower growth, good for gradual progression
-
-5. **`stepwise`**: `num_patches = level + 2` (same as linear)
-   - Level 0: 2 patches → Level 5: 7 patches...
-
-6. **`sqrt`**: `num_patches = int(2 + sqrt(level) * 2)`
-   - Level 0: 2 patches → Level 5: 6 patches → Level 10: 8 patches...
+| Formula | Equation | Growth |
+|---------|----------|--------|
+| `linear` (default) | `level + 2` | Steady |
+| `exponential` | `int(2 * 1.5^level)` | Fast |
+| `polynomial` | `int(2 + level*0.5 + level^1.2)` | Moderate |
+| `logarithmic` | `int(2 + log(1 + level*2))` | Slow |
+| `sqrt` | `int(2 + sqrt(level)*2)` | Gradual |
 
 **Testing Formulas:**
 
